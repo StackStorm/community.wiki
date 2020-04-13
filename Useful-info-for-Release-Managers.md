@@ -33,7 +33,7 @@ While this did require `master` to be "frozen" for some time, which can be an in
 
 ## Package Promotion
 
-Unstable packages are promoted from staging to production on a schedule. There are rules in place that kick these off at the same time daily. At this time, end-to-end tests are run on staging packages. If they pass, the package promotion workflows kick off, and the packages are promoted to production, such as the [`StackStorm/unstable`](https://packagecloud.io/stackstorm/unstable) repo in packagecloud.
+Unstable packages are promoted from staging-unstable to unstable on a schedule. There are rules in place that kick these off at the same time daily. At this time, end-to-end tests are run on staging packages. If they pass, the package promotion workflows kick off, and the packages are promoted to [`StackStorm/unstable`](https://packagecloud.io/stackstorm/unstable) repo in packagecloud.
 
 During a release, you may want to promote packages yourself instead of waiting for the daily promotion time. These workflows are what get kicked off by this rule, so you can just run these manually:
 
