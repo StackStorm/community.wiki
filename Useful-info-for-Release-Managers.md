@@ -27,9 +27,9 @@ Here is a brief description of each repo:
 
 ## User-Acceptance Testing Before Starting Release
 
-Prior to 2.2, most releases cut a release branch and promoted packages to `staging-stable` - then, manual user acceptance testing was done on these packages. In the 2.2 release, at Winson's suggestion, this testing occurred before even starting the release process - it was done using packages in `unstable` - or in other words, the latest `master`, before cutting a release branch.
+Previously most releases cut a release branch and promoted packages to `staging-stable` - then, manual user acceptance testing was done on these packages. Nowadays testing occurring before even starting the release process - it was done using packages in `unstable` - or in other words, the latest `master`, before cutting a release branch.
 
-While this did require `master` to be "frozen" for some time, which can be an inconvenience for the team, it ended up saving a lot of time in the long run because, since issues were ironed out before cutting a release branch, no cherry-picks were required.
+While this did require `master` to be "frozen" for some time, which can be an inconvenience for the team, it usually saves a lot of time in the long run because, since issues were ironed out before cutting a release branch, no cherry-picks were required.
 
 ## Package Promotion
 
