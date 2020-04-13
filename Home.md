@@ -1,5 +1,5 @@
 Welcome to the StackStorm discussions wiki!
 
-### Release
+### StackStorm Release
 * [Useful info for Release Managers](https://github.com/StackStorm/discussions/wiki/Useful-info-for-Release-Managers)
 * [Release Process](https://github.com/StackStorm/discussions/wiki/Release-Process)
