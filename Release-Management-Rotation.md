@@ -1,0 +1,21 @@
+## Release Manager (1)
+StackStorm Release is driven by a Release Manager.
+It's a responsibility rotated between [@StackStorm/maintainers](https://github.com/StackStorm/st2/blob/master/OWNERS.md) to coordinate the stackstorm project release efforts starting from following-up on team commitments, conducting [StackStorm TSC](https://github.com/StackStorm/st2/blob/master/GOVERNANCE.md#technical-steering-committee-tsc) meetings, planning pre-release testing and eventually running the [Release Process Automation](Release-Process). The eventual goal of Release Manager is to get the StackStorm version out.
+
+## Release Assistant (2)
+Release Assistant in his rotation accompanies the Release Manager and, like in aeronautics, ensuring the [Release Process](Release-Process) checklist is followed.
+Release Assistant also encourages keeping the release automation workflows [st2ci](https://github.com/stackstorm/st2ci) and [st2cd](https://github.com/stackstorm/st2cd) in an operable and actual state, as he'll become the Release Manager next.
+
+
+## Release Rotation
+To share the experience and responsibility between stackstorm maintainers StackStorm team follows the release rotation.
+There are always two persons involved in Release: Release Manager + Assistant. Rotation happens in a way that someone who was previously Assisting -> becomes Release Manager next.
+> For example, during release the `Maintainer` was assigned to be a _Release Manager_, while `Maintainer+1` _Release Assistant_.
+Next release `Maintainer+1`  who was previously assisting now conducts the release, while `Maintainer+2` from the StackStorm Maintainers list is assisting. And so on.
+
+The process designed to get all the best from rotation and pairing, setting the goal that release experience would be flawless as possible, automation is repeatable and release mechanism is improving. 
+
+## Release Manager Schedule
+* `v3.2.0` - @armab Release Manager + @punkrokk Assisting
+* `TBD` - @punkrokk Release Manager + @blag Assisting
+* `TBD` - @blag Release Manager + (@nmaludy or @mick_mcgrath) Assisting
