@@ -16,6 +16,6 @@ Next release `Maintainer+1`  who was previously assisting now conducts the relea
 The process designed to get all the best from rotation and pairing, setting the goal that release experience would be flawless as possible, automation is repeatable and release mechanism is improving. 
 
 ## Release Manager Schedule
-* `v3.2.0` - @armab Release Manager + @punkrokk Assisting
-* `TBD` - @punkrokk Release Manager + @blag Assisting
-* `TBD` - @blag Release Manager + (@nmaludy or @mick_mcgrath) Assisting
+* `v3.2.0` - **@armab** Release Manager + **@punkrokk** Assisting
+* `vTBD` - **@punkrokk** Release Manager + **@blag** Assisting
+* `vTBD` - **@blag** Release Manager + (**@nmaludy** or **@mickmcgrath13**) Assisting
