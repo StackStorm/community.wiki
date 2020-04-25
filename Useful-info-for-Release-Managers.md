@@ -39,17 +39,17 @@ During a release, you may want to promote packages yourself instead of waiting f
 
 Community packages
 ```
-st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el6 distro=RHEL6 release=unstable
 st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el7 distro=RHEL7 release=unstable
-st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u14 distro=UBUNTU14 release=unstable
-st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u16 distro=UBUNTU16 release=unstable
+st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el7 distro=RHEL8 release=unstable
+st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u14 distro=UBUNTU16 release=unstable
+st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u16 distro=UBUNTU18 release=unstable
 ```
 Enterprise packages
 ```
-st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-el6 distro=RHEL6 release=unstable
-st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-el7 distro=RHEL7 release=unstable
-st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-u14 distro=UBUNTU14 release=unstable
-st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-u16 distro=UBUNTU16 release=unstable
+st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-el6 distro=RHEL7 release=unstable
+st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-el7 distro=RHEL8 release=unstable
+st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-u14 distro=UBUNTU16 release=unstable
+st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-u16 distro=UBUNTU18 release=unstable
 ```
 
 ## Debugging E2E Testing Temporary AWS Instances
