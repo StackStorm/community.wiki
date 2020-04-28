@@ -68,7 +68,7 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
 
 # Process for Major Release
 
-> NOTE: PLEASE pay attention to each parameter in each command below. It's easy to just copy and paste these commands, but some of them refer to versions only relevant to previous releases. Before running any of these commands, please read each of the parameters and ensure it's accurate for the release you're running
+**NOTE: PLEASE pay attention to each parameter in each command below. It's easy to just copy and paste these commands, but some of them refer to versions only relevant to previous releases. Before running any of these commands, please read each of the parameters and ensure it's accurate for the release you're running.**
 
 0. Re-build the `st2cicd` server to make sure it's based on latest dev staging st2 version.
 build_num should be latest CircleCI build number in `st2-packages` master (staging unstable).
