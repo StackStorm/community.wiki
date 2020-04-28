@@ -1,3 +1,20 @@
+# Table Of Contents #
+
+* [Preparation](#Preparation)
+  - [Testing Before Starting Release](#Testing-Before-Starting-Release)
+  - [Suggested "Order of Operations"](#Suggested-Order-of-Operations)
+  - [Work off fresh st2ci and st2cd repos](#Work-off-fresh-st2ci-and-st2cd-repos)
+* [Process for Major Release](#Process-for-Major-Release)
+* [Process for Patch Release](#Process-for-Patch-Release)
+* [Manual Testing for Web and Flow UI](#Manual-Testing-for-Web-and-Flow-UI)
+* [Releasing st2web/bwc-ui](#Releasing-st2webbwc-ui)
+  - [System Requirements](#System-Requirements)
+  - [st2web](#st2web)
+  - [bwc-ui](#bwc-ui)
+* [Release known issues](#Release-known-issues)
+
+---------------------------------------------------------------------------------
+
 # Preparation
 
 ## Testing Before Starting Release
@@ -294,3 +311,4 @@ Product is now named EWC even though repo is still named `bwc-ui`.
 
 # Release known issues
 * When releasing st2client there is likely an issue with test packages that will cause the workflow to fail
+* If this release is the first to add support for a particular OS (or OS major version), skip running the upgrade end-to-end tests for it
