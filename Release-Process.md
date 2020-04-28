@@ -32,7 +32,7 @@ Code gets promoted through the following repositories:
 1. [**StackStorm/staging-unstable**](https://packagecloud.io/StackStorm/staging-unstable) - the current state of `master`
 2. [**StackStorm/unstable**](https://packagecloud.io/StackStorm/unstable) - latest `master` that passed e2e tests and promotion workflows at the scheduled daily time
 3. [**StackStorm/staging-stable**](https://packagecloud.io/StackStorm/staging-stable) - current “release candidate”, aka the latest commit on a release branch (should only change while a release is actively taking place)
-4. [**StackStorm/stable**](https://packagecloud.io/StackStorm/stable) - tagged releases, i.e. 3.0.0, 3.1.0, 3.1.1 - should only get updated when there is a release
+4. [**StackStorm/stable**](https://packagecloud.io/StackStorm/stable) - tagged releases, i.e. `3.0.0`, `3.1.0`, `3.1.1` - should only get updated when there is a release
 
 Promotion of packages into staging-unstable and then into ("production") unstable is handled automatically by our pull request and nightly CI/CD workflows.
 
