@@ -17,5 +17,5 @@ The process designed to get all the best from rotation and pairing, setting the 
 
 ## Release Schedule
 * `v3.2.0` - **@armab** Release Manager + **@punkrokk** Assisting
-* `vTBD` - **@punkrokk** Release Manager + **@blag** Assisting
+* `v3.2.1` - **@punkrokk** Release Manager + **@blag** Assisting
 * `vTBD` - **@blag** Release Manager + (**@nmaludy** or **@mickmcgrath13**) Assisting
