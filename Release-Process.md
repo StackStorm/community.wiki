@@ -18,6 +18,9 @@
 
 # Overview
 
+## Before you start
+Please get familiar with the [Useful Info for Release Managers](https://github.com/StackStorm/discussions/wiki/Useful-info-for-Release-Managers)
+
 ## Repositories ##
 
 We have four different Packagecloud (RPM/Deb) package repositories:
