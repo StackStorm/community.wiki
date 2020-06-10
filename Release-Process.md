@@ -19,7 +19,7 @@
 # Overview
 
 ## Before you start
-Please get familiar with the [Useful Info for Release Managers](https://github.com/StackStorm/discussions/wiki/Useful-info-for-Release-Managers)
+Please get familiar with the [Useful Info for Release Managers](https://github.com/StackStorm/discussions/wiki/Useful-info-for-Release-Managers) and [Release Management Rotation](https://github.com/StackStorm/discussions/wiki/Release-Management-Rotation) process.
 
 ## Repositories ##
 
