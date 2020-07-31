@@ -142,7 +142,7 @@ Ideally, we want to do this more regularly than before release since we should b
     st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-    ```
+    ```
 
 6. Assign team to manually test web and flow UIs on all supported distros and browsers.
 
