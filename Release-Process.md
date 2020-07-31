@@ -121,7 +121,6 @@ Ideally, we want to do this more regularly than before release since we should b
     #Community
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el6 distro=RHEL6 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
 
@@ -129,7 +128,6 @@ Ideally, we want to do this more regularly than before release since we should b
     #Upgrade Community
     st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el6 distro=RHEL6 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
 
@@ -138,15 +136,13 @@ Ideally, we want to do this more regularly than before release since we should b
     st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-staging-stable-el6 distro=RHEL6 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
 
     #Upgrade Basic Enterprise
     st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-el6 distro=RHEL6 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
-    ```
+    st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-    ```
 
 6. Assign team to manually test web and flow UIs on all supported distros and browsers.
 
@@ -162,7 +158,6 @@ Ideally, we want to do this more regularly than before release since we should b
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u18 distro=UBUNTU18 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u16 distro=UBUNTU16 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el8 distro=RHEL8 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
-    st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el6 distro=RHEL6 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el7 distro=RHEL7 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
 
     # Basic Enterprise
@@ -170,7 +165,6 @@ Ideally, we want to do this more regularly than before release since we should b
     st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_prd_stable}}" hostname=st2-ent-pkg-stable-u16  distro=UBUNTU16 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
     st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_prd_stable}}" hostname=st2-ent-pkg-stable-el8  distro=RHEL8 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
     st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_prd_stable}}" hostname=st2-ent-pkg-stable-el7 distro=RHEL7 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
-    st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_prd_stable}}" hostname=st2-ent-pkg-stable-el6 distro=RHEL6 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
     ```
 
 9. Tag release, update docs, and additional finalize activities (st2, mistral, and bwc). Go to docs sites and make sure docs are updated. Go to pypi to make sure the clients are updated.
@@ -204,14 +198,12 @@ Ideally, we want to do this more regularly than before release since we should b
     st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u16 distro=UBUNTU16 release=unstable -a
     st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el8 distro=RHEL8 release=unstable -a
     st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el7 distro=RHEL7 release=unstable -a
-    st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el6 distro=RHEL6 release=unstable -a
 
     # Enterprise
     st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-u18 distro=UBUNTU18 release=unstable -a
     st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-u16 distro=UBUNTU16 release=unstable -a
     st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-el8 distro=RHEL8 release=unstable -a
     st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-el7 distro=RHEL7 release=unstable -a
-    st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-el6 distro=RHEL6 release=unstable -a
     ```
 
 15. Prep development version on master branch of st2-dockerfiles. The docker builds will be looking for st2 packages in unstable and enterprise-unstable. This is the reason why we promote the unstable packages in the previous step.
