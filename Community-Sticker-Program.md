@@ -19,3 +19,4 @@ In order to encourage new StackStorm contributors, we want to ship out stickers 
 # Contributors
 
 * @jamesdreid [Offered]
+* @namachieli [Offered]
