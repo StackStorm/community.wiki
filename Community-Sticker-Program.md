@@ -20,3 +20,5 @@ In order to encourage new StackStorm contributors, we want to ship out stickers 
 
 * @jamesdreid [Offered]
 * @namachieli [Offered]
+* @kingsleyadam [Offered]
+* @emptywee [Offered]
