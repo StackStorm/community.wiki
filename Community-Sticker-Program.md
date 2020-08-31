@@ -18,8 +18,8 @@ In order to encourage new StackStorm contributors, we want to ship out stickers 
 
 # Contributors
 
-* @jamesdreid [Offered]
-* @namachieli [Offered]
-* @kingsleyadam [Offered]
-* @emptywee [Offered]
-* @mjtice [Offered]
+* @jamesdreid [Shipped]
+* @namachieli [Shipped]
+* @kingsleyadam [Offered - pending international stamps]
+* @emptywee [Declined]
+* @mjtice [Shipped]
