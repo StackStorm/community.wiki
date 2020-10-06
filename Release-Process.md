@@ -74,6 +74,7 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
 **NOTE: PLEASE pay attention to each parameter in each command below. It's easy to just copy and paste these commands, but some of them refer to versions only relevant to previous releases. Before running any of these commands, please read each of the parameters and ensure it's accurate for the release you're running.**
 
 **TODO [Nick]** Delete step 0 as it's no longer needed or used
+
 0. Re-build the `st2cicd` server to make sure it's based on latest dev staging st2 version.
 build_num should be latest CircleCI build number in `st2-packages` master (staging unstable).
     ```
@@ -98,9 +99,11 @@ Ideally, we want to do this more regularly than before release since we should b
     ```
 
 **TODO [Nick]** Delete step 2, BWC/EWC is gone
+
 2. Release st2web modules and update bwc-ui, see [Releasing st2web/bwc-ui](#releasing-st2webbwc-ui)
 
 **TODO [Nick]** Delete step 3 mistral is gone
+
 3. Create release candidate for mistral
     ```
     st2 run st2cd.mistral_release_candidate version={{st2kv.system.st2_this_release}} -a
@@ -153,7 +156,9 @@ Ideally, we want to do this more regularly than before release since we should b
 6. Assign team to manually test web and flow UIs on all supported distros and browsers.
 
 7. Promote final set of packages from staging to production (st2, mistral, and bwc). Login to packagecloud to check for the new packages in stable and enterprise.
+
 **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
+
     ```
     st2 run st2cd.st2_release_packages version={{st2kv.system.st2_this_release}} -a
     st2 run st2cd.bwc_release_packages version={{st2kv.system.st2_this_release}} -a
@@ -227,6 +232,7 @@ Ideally, we want to do this more regularly than before release since we should b
 > Note also that these workflows also push directly to `master`, so the previous note about unprotecting and re-protecting `master` applies here as well.
 
 **TODO [Nick]** Delete step 17, we no longer rebuild the controller anymore
+
 17. Once the process is finished, re-build the `st2cicd` server again to make sure it's based on latest dev staging st2 version.
 build_num should be latest CircleCI build number in `st2-packages` master (staging unstable).
     ```
