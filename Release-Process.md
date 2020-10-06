@@ -73,6 +73,7 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
 
 **NOTE: PLEASE pay attention to each parameter in each command below. It's easy to just copy and paste these commands, but some of them refer to versions only relevant to previous releases. Before running any of these commands, please read each of the parameters and ensure it's accurate for the release you're running.**
 
+**TODO [Nick]** Delete step 0 as it's no longer needed or used
 0. Re-build the `st2cicd` server to make sure it's based on latest dev staging st2 version.
 build_num should be latest CircleCI build number in `st2-packages` master (staging unstable).
     ```
@@ -96,8 +97,10 @@ Ideally, we want to do this more regularly than before release since we should b
     st2 key set st2_next_release "3.2.0"
     ```
 
+**TODO [Nick]** Delete step 2, BWC/EWC is gone
 2. Release st2web modules and update bwc-ui, see [Releasing st2web/bwc-ui](#releasing-st2webbwc-ui)
 
+**TODO [Nick]** Delete step 3 mistral is gone
 3. Create release candidate for mistral
     ```
     st2 run st2cd.mistral_release_candidate version={{st2kv.system.st2_this_release}} -a
@@ -108,7 +111,9 @@ Ideally, we want to do this more regularly than before release since we should b
 > **Don't forget to revert the changes after finishing release**
 
 4. Prepare the release branches for the st2 and bwc (st2 enterprise) repos. Once release branches are created, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable and staging-enterprise.
-    
+
+**TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
+
     ```
     st2 run st2cd.st2_prep_release version={{st2kv.system.st2_this_release}} -a
     st2 run st2cd.bwc_prep_release version={{st2kv.system.st2_this_release}} -a
@@ -124,19 +129,20 @@ Ideally, we want to do this more regularly than before release since we should b
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
 
-
     #Upgrade Community
     st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
 
+    **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
     #Basic Enterprise (tests only ldap backend installation, st2flow installation, ldap auth, and the same set of tests performed on the community version)
     st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
-
+    
+    **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
     #Upgrade Basic Enterprise
     st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
@@ -147,6 +153,7 @@ Ideally, we want to do this more regularly than before release since we should b
 6. Assign team to manually test web and flow UIs on all supported distros and browsers.
 
 7. Promote final set of packages from staging to production (st2, mistral, and bwc). Login to packagecloud to check for the new packages in stable and enterprise.
+**TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
     ```
     st2 run st2cd.st2_release_packages version={{st2kv.system.st2_this_release}} -a
     st2 run st2cd.bwc_release_packages version={{st2kv.system.st2_this_release}} -a
@@ -160,6 +167,7 @@ Ideally, we want to do this more regularly than before release since we should b
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el8 distro=RHEL8 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el7 distro=RHEL7 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
 
+    **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
     # Basic Enterprise
     st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_prd_stable}}" hostname=st2-ent-pkg-stable-u18  distro=UBUNTU18 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
     st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_prd_stable}}" hostname=st2-ent-pkg-stable-u16  distro=UBUNTU16 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
@@ -170,6 +178,7 @@ Ideally, we want to do this more regularly than before release since we should b
 9. Tag release, update docs, and additional finalize activities (st2, mistral, and bwc). Go to docs sites and make sure docs are updated. Go to pypi to make sure the clients are updated.
     ```
     st2 run st2cd.st2_finalize_release version={{st2kv.system.st2_this_release}} -a
+    **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
     st2 run st2cd.bwc_finalize_release version={{st2kv.system.st2_this_release}} -a
     st2 run st2cd.docker_finalize_release version={{st2kv.system.st2_this_release}} -a
     ```
@@ -186,6 +195,7 @@ Ideally, we want to do this more regularly than before release since we should b
 13. Update the next development version on master branches. Once master branches are updated with the new dev version, circleci jobs will be kicked off automatically to build the new packages for the development version. Login to circleci and wait for appropriate builds to complete. There should be a build on the master branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-unstable and staging-enterprise-unstable. When running the following command, please make sure version is the next ${major}.${minor} version you want on master. For example, if you are releasing 2.0.0 , the version value you want is 2.1.0. If you are releasing 2.1.0, version should be 2.2.0.
     ```
     st2 run st2cd.st2_prep_dev version={{st2kv.system.st2_next_release}} -a
+    **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
     st2 run st2cd.bwc_prep_dev version={{st2kv.system.st2_next_release}} -a
     ```
 
@@ -198,7 +208,8 @@ Ideally, we want to do this more regularly than before release since we should b
     st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u16 distro=UBUNTU16 release=unstable -a
     st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el8 distro=RHEL8 release=unstable -a
     st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el7 distro=RHEL7 release=unstable -a
-
+    
+    **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
     # Enterprise
     st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-u18 distro=UBUNTU18 release=unstable -a
     st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-u16 distro=UBUNTU16 release=unstable -a
@@ -215,6 +226,7 @@ Ideally, we want to do this more regularly than before release since we should b
 
 > Note also that these workflows also push directly to `master`, so the previous note about unprotecting and re-protecting `master` applies here as well.
 
+**TODO [Nick]** Delete step 17, we no longer rebuild the controller anymore
 17. Once the process is finished, re-build the `st2cicd` server again to make sure it's based on latest dev staging st2 version.
 build_num should be latest CircleCI build number in `st2-packages` master (staging unstable).
     ```
