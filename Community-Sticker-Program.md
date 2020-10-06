@@ -23,3 +23,4 @@ In order to encourage new StackStorm contributors, we want to ship out stickers 
 * @kingsleyadam [Offered - pending international stamps]
 * @emptywee [Declined]
 * @mjtice [Shipped]
+* @thozook [Offered]
