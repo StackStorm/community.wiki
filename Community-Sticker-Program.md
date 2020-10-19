@@ -20,7 +20,8 @@ In order to encourage new StackStorm contributors, we want to ship out stickers 
 
 * @jamesdreid [Shipped]
 * @namachieli [Shipped]
-* @kingsleyadam [Offered - pending international stamps]
+* @kingsleyadam [Shipped]
 * @emptywee [Declined]
 * @mjtice [Shipped]
-* @thozook [Offered]
+* @thozook [Shipped]
+* @RyanCopley [Offered]
