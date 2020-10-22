@@ -57,6 +57,36 @@ While this does require `master` to be "frozen" for some time, which can be an i
 
 > Note also that packages are promoted to StackStorm/unstable on a schedule (20:00 server time, every day) so be sure to manually promote packages before each round of testing, and after each fix.
 
+### Testing Process
+
+1. Start up vagrant boxes:
+```
+# unstable, specific version (before you start the release)
+BOX=centos/7 RELEASE=unstable VERSION=3.3dev vagrant up
+BOX=centos/8 RELEASE=unstable VERSION=3.3dev vagrant up
+BOX=ubuntu/xenial64 RELEASE=unstable VERSION=3.3dev vagrant up
+BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.3dev vagrant up
+
+# stable, latest version (after you've promoted to stable and are running this from Step #9 in the release process to validate new production packages)
+BOX=centos/7 vagrant up
+BOX=centos/8 vagrant up
+BOX=ubuntu/xenial64 vagrant up
+BOX=ubuntu/bionic64 vagrant up
+```
+
+2. For each box, login, sudo to root and run `st2-self-check`, at a minimum:
+```
+$ vagrant ssh
+[vagrant@st2vagrant ~]$ sudo su -
+[root@st2vagrant ~]# sudo ST2_AUTH_TOKEN=$(st2 auth st2admin -p 'Ch@ngeMe' -t) /opt/stackstorm/st2/bin/st2-self-check
+```
+
+**NOTE** The `st2-self-check` CLI may report that all of its actions returned "OK" on the CLI, even though the actions/tests it ran failed. You should double check that everything worked using `st2 execution list` and/or the Web UI.
+
+3. Run [Manual Testing for Web and Flow UI](#manual-testing-for-web-and-flow-ui
+
+4. Run ad-hoc tests manually.
+
 ## Suggested "Order of Operations"
 
 Based on the suggestions in the last section, here is the recommended order in which you perform release tasks:
@@ -73,10 +103,14 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
 
 **NOTE: PLEASE pay attention to each parameter in each command below. It's easy to just copy and paste these commands, but some of them refer to versions only relevant to previous releases. Before running any of these commands, please read each of the parameters and ensure it's accurate for the release you're running.**
 
-**TODO [Nick]** Delete step 0 as it's no longer needed or used
+0. STOP. Go back up and manually test along with the other work in the [Preparation](#preparation)
 
-0. Re-build the `st2cicd` server to make sure it's based on latest dev staging st2 version.
+1. Re-build the `st2cicd` server to make sure it's based on latest dev staging st2 version.
 build_num should be latest CircleCI build number in `st2-packages` master (staging unstable).
+
+**NOTE** We currently don't rebuild this server because it depends on some enterprise packages that haven't been integrated into Open Source. 
+**TODO** Fix these enterprise dependencies so we can rebuild this server.
+
     ```
     st2 run st2cicd.build-controller -a
     ```
@@ -85,18 +119,18 @@ The workflow will spin up a new `st2cicd` instance, provision & verify it, switc
 
 Ideally, we want to do this more regularly than before release since we should be catching regression earlier. By the time we catch any regression here at this step in the release, this will completely throw a wrench in the release timeline.
 
-1. Login to the st2cicd server via SSH
+2. Login to the st2cicd server via SSH
 
 As a release manager you will be provided VPN and SSH access to the st2cicd server.
 
-1b. Login to st2
+2b. Login to st2
 
-```
-st2 login <username>
-st2 whoami
-```
+    ```
+    st2 login <username>
+    st2 whoami
+    ```
 
-2. Set the release version in the datastore so we can just copy and paste the commands below. Change the versions in the examples below accordingly. For the `NEXT` version, please make sure version is the next `${major}.${minor}` version you want on master. For example, if you are releasing 3.1.0 , the version value you want is 3.2.0. If you are releasing `THIS` version 3.2.0, the `NEXT` version should be 3.3.0. Note that even if you know there will be a follow-up patch release, you should still increment the minor version here. For instance if you are finishing 3.1.0 release and you know there will be a 3.1.1 release, you should still set `NEXT` version to `3.2.0`. The 3.1.1 release will be taken care of in the v3.1 branch.
+3. Set the release version in the datastore so we can just copy and paste the commands below. Change the versions in the examples below accordingly. For the `NEXT` version, please make sure version is the next `${major}.${minor}` version you want on master. For example, if you are releasing 3.1.0 , the version value you want is 3.2.0. If you are releasing `THIS` version 3.2.0, the `NEXT` version should be 3.3.0. Note that even if you know there will be a follow-up patch release, you should still increment the minor version here. For instance if you are finishing 3.1.0 release and you know there will be a 3.1.1 release, you should still set `NEXT` version to `3.2.0`. The 3.1.1 release will be taken care of in the v3.1 branch.
 
     ```
     # Set the version for the PREVIOUS release
@@ -109,7 +143,7 @@ st2 whoami
     st2 key set st2_next_release "3.2.0"
     ```
 
-3. Prepare the release branches for the st2 repos. Once release branches are created, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable and staging-enterprise.
+4. Prepare the release branches for the st2 repos. Once release branches are created, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable and staging-enterprise.
 
     ```
     st2 run st2cd.st2_prep_release version={{st2kv.system.st2_this_release}} -a
@@ -122,7 +156,8 @@ From here on forward, if you have fixes that need to be applied to the various r
 
 > There is a known race issue between st2 and st2-packages. The workflow `st2cd.st2_prep_release` triggers circleci jobs for both repos which build and upload new st2 packages to packagecloud. One of the circleci jobs will fail. When the dust settles, delete the st2 packages from staging-stable and rerun the failed circleci job.
 
-4. Use the following actions to test the packages for new install and upgrade from the last released version. For any more bug fixes during this step, the best practice is to commit to master and then cherry pick the fix to the release branch. When the fix is merged into the release branch, circleci should kick off builds for the affected repo automatically. Please remember to regression test the packages. Don't forget to provide the correct version (including patch) in the `version` parameter:
+5. Use the following actions to test the packages for new install and upgrade from the last released version. For any more bug fixes during this step, the best practice is to commit to master and then cherry pick the fix to the release branch. When the fix is merged into the release branch, circleci should kick off builds for the affected repo automatically. Please remember to regression test the packages. Don't forget to provide the correct version (including patch) in the `version` parameter:
+
     ```
     #Community
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
@@ -138,40 +173,65 @@ From here on forward, if you have fixes that need to be applied to the various r
     ```
 
 6. Assign team to manually test web and flow UIs on all supported distros and browsers.
-** TODO [Nick]** resume here
 
-7. Promote final set of packages from staging to production (st2, mistral, and bwc). Login to packagecloud to check for the new packages in stable and enterprise.
+For steps, see:
+* [Testing Process](#testing-process)
+* [Manual Testing for Web and Flow UI](#manual-testing-for-web-and-flow-ui)
 
-**TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
+7. Promote final set of packages from staging to production (st2, st2web, st2chatops). Visit PackageCloud to check for the new packages in [stable](https://packagecloud.io/StackStorm/stable).
 
     ```
     st2 run st2cd.st2_release_packages version={{st2kv.system.st2_this_release}} -a
-    st2 run st2cd.bwc_release_packages version={{st2kv.system.st2_this_release}} -a
     ```
+ 
+    Validate that the following packages exist:
+    * st2
+    * st2web
+    * st2chatops
+
+    Validate that those packages exist for all supported OSes:
+    * el/7
+    * el/8
+    * ubuntu/xenial (16.04)
+    * ubuntu/bionic (18.04)
+
 
 8. Test the packages after they are promoted to production including manual testing for web/flow UIs. Again, don't forget to provide the correct version (including patch) in the `version` parameter
+
     ```
     # Community
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u18 distro=UBUNTU18 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u16 distro=UBUNTU16 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el8 distro=RHEL8 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el7 distro=RHEL7 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
-
-    **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
-    # Basic Enterprise
-    st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_prd_stable}}" hostname=st2-ent-pkg-stable-u18  distro=UBUNTU18 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
-    st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_prd_stable}}" hostname=st2-ent-pkg-stable-u16  distro=UBUNTU16 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
-    st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_prd_stable}}" hostname=st2-ent-pkg-stable-el8  distro=RHEL8 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
-    st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_prd_stable}}" hostname=st2-ent-pkg-stable-el7 distro=RHEL7 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
     ```
 
-9. Tag release, update docs, and additional finalize activities (st2, mistral, and bwc). Go to docs sites and make sure docs are updated. Go to pypi to make sure the clients are updated.
+    Run through the manual testing for these stable packages:
+    * [Testing Process](#testing-process)
+
+9. Tag release, update docs, and additional finalize activities (st2, st2web, st2chatops). Go to docs sites and make sure docs are updated. Go to pypi to make sure the clients are updated.
     ```
     st2 run st2cd.st2_finalize_release version={{st2kv.system.st2_this_release}} -a
-    **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
-    st2 run st2cd.bwc_finalize_release version={{st2kv.system.st2_this_release}} -a
     st2 run st2cd.docker_finalize_release version={{st2kv.system.st2_this_release}} -a
     ```
+
+    Check for new versions:
+    * pypi st2client
+      * https://pypi.org/project/st2client/
+    * st2
+      * check for new tag: https://github.com/StackStorm/st2/ 
+    * packer-st2 / Vagrant box
+      * check Vagrant repo here for changelog and new tag: https://github.com/StackStorm/packer-st2
+      * check build: https://app.circleci.com/pipelines/github/StackStorm/packer-st2
+      * check for new tag / release: https://app.vagrantup.com/stackstorm/boxes/st2 
+    * API docs
+      * check build: https://app.circleci.com/pipelines/github/StackStorm/st2apidocs
+      * check for API docs being pushed and successful https://api.stackstorm.com 
+    * Docker
+      * check for new docker containers
+      * https://hub.docker.com/search?q=stackstorm&type=image
+        * note: sort by "newest" because "latest" is doesn't work
+    
 
 10. Create rules to watch release branch to trigger e2e tests appropriately.
     ```
@@ -180,14 +240,36 @@ From here on forward, if you have fixes that need to be applied to the various r
 
 11. Load fresh copies of st2cd and st2ci. Go into each of these pack directories, ensure they're on `master` branch, do a `git pull` on each, and run `st2ctl reload --register-all` to ensure st2 has loaded everything fresh. This will include the rules that the previous step automatically updated.
 
-12. Manually add release note to the tagged release at the st2 git repo.
+12. Manually create a GitHub release on the st2 git repo.
+
+    * st2
+      * https://github.com/StackStorm/st2/releases 
+      * Create a new release
+      * Use the tag, should already exist, for this release `vX.Y.Z` example `v3.3.0`
+      * Copy the [CHANGELOG](https://github.com/StackStorm/st2/blob/master/CHANGELOG.rst) entries into the release notes body
+      * You'll need to change the headers for each section (`Changed`, `Added`, `Removed`, `Fixed`) and convert them from RST to Markdown (remove the line `~~~~~` underneath the title and add a `#` before the title).
+
+        RST
+        ```
+        Changed
+        ~~~~~~~
+        ```
+
+        Markdown
+        ```
+        # Changed
+        ```
 
 13. Update the next development version on master branches. Once master branches are updated with the new dev version, circleci jobs will be kicked off automatically to build the new packages for the development version. Login to circleci and wait for appropriate builds to complete. There should be a build on the master branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-unstable and staging-enterprise-unstable. When running the following command, please make sure version is the next ${major}.${minor} version you want on master. For example, if you are releasing 2.0.0 , the version value you want is 2.1.0. If you are releasing 2.1.0, version should be 2.2.0.
     ```
     st2 run st2cd.st2_prep_dev version={{st2kv.system.st2_next_release}} -a
-    **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
-    st2 run st2cd.bwc_prep_dev version={{st2kv.system.st2_next_release}} -a
     ```
+
+    Check Circle CI for successful builds on the following repos:
+    * https://app.circleci.com/pipelines/github/StackStorm/st2
+    * https://app.circleci.com/pipelines/github/StackStorm/st2docs
+    * https://app.circleci.com/pipelines/github/StackStorm/st2web
+    * https://app.circleci.com/pipelines/github/StackStorm/st2chatops
 
 > Note that even if you know there will be a follow-up patch release, you should still provide a minor release here. For instance if you are finishing the 2.2.0 release and you know there will be a 2.2.1 release, you should still provide `version=2.3.0`. The 2.2.1 release will be taken care of in the v2.2 branch.
 
@@ -197,36 +279,40 @@ From here on forward, if you have fixes that need to be applied to the various r
     st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u18 distro=UBUNTU18 release=unstable -a
     st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u16 distro=UBUNTU16 release=unstable -a
     st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el8 distro=RHEL8 release=unstable -a
-    st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el7 distro=RHEL7 release=unstable -a
-    
-    **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
-    # Enterprise
-    st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-u18 distro=UBUNTU18 release=unstable -a
-    st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-u16 distro=UBUNTU16 release=unstable -a
-    st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-el8 distro=RHEL8 release=unstable -a
-    st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-el7 distro=RHEL7 release=unstable -a
+    st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el7 distro=RHEL7 release=unstable -a    
     ```
+
+    Check PackageCloud for new packages in [unstable](https://packagecloud.io/StackStorm/unstable) channel
+
+    Validate that the following packages exist:
+    * st2
+    * st2web
+    * st2chatops
+
+    Validate that those packages exist for all supported OSes:
+    * el/7
+    * el/8
+    * ubuntu/xenial (16.04)
+    * ubuntu/bionic (18.04)
 
 15. Prep development version on master branch of st2-dockerfiles. The docker builds will be looking for st2 packages in unstable and enterprise-unstable. This is the reason why we promote the unstable packages in the previous step.
     ```
     st2 run st2cd.docker_prep_dev version={{st2kv.system.st2_next_release}} -a
     ```
 
-16. Re-enable branch protection.
-
-> Note also that these workflows also push directly to `master`, so the previous note about unprotecting and re-protecting `master` applies here as well.
-
-**TODO [Nick]** Delete step 17, we no longer rebuild the controller anymore
-
-17. Once the process is finished, re-build the `st2cicd` server again to make sure it's based on latest dev staging st2 version.
+16. Once the process is finished, re-build the `st2cicd` server again to make sure it's based on latest dev staging st2 version.
 build_num should be latest CircleCI build number in `st2-packages` master (staging unstable).
+
+**NOTE** We currently don't rebuild this server because it depends on some enterprise packages that haven't been integrated into Open Source. 
+**TODO** Fix these enterprise dependencies so we can rebuild this server.
+
     ```
     st2 run st2cicd.build-controller -a
     ```
 
 The workflow will spin up a new `st2cicd` instance, provision & verify it, switch traffic to the new server and destroy the existing server, making sure that running workflows are not lost. Having the `st2cicd` server based on latest packages will help to identify some early bugs.
 
-18. Delete the datastore keys so we won't get messed up in the next release.
+17. Delete the datastore keys so we won't get messed up in the next release.
     ```
     st2 key delete st2_prev_release
     st2 key delete st2_this_release
