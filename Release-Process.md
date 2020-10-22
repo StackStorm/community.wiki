@@ -123,8 +123,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
     As a release manager you will be provided VPN and SSH access to the st2cicd server.
 
-2b. Login to st2
-
+    Login to st2
     ```
     st2 login <username>
     st2 whoami
