@@ -85,7 +85,18 @@ The workflow will spin up a new `st2cicd` instance, provision & verify it, switc
 
 Ideally, we want to do this more regularly than before release since we should be catching regression earlier. By the time we catch any regression here at this step in the release, this will completely throw a wrench in the release timeline.
 
-1. Set the release version in the datastore so we can just copy and paste the commands below. Change the versions in the examples below accordingly. For the `NEXT` version, please make sure version is the next `${major}.${minor}` version you want on master. For example, if you are releasing 3.1.0 , the version value you want is 3.2.0. If you are releasing `THIS` version 3.2.0, the `NEXT` version should be 3.3.0. Note that even if you know there will be a follow-up patch release, you should still increment the minor version here. For instance if you are finishing 3.1.0 release and you know there will be a 3.1.1 release, you should still set `NEXT` version to `3.2.0`. The 3.1.1 release will be taken care of in the v3.1 branch.
+1. Login to the st2cicd server via SSH
+
+As a release manager you will be provided VPN and SSH access to the st2cicd server.
+
+1b. Login to st2
+
+```
+st2 login <username>
+st2 whoami
+```
+
+2. Set the release version in the datastore so we can just copy and paste the commands below. Change the versions in the examples below accordingly. For the `NEXT` version, please make sure version is the next `${major}.${minor}` version you want on master. For example, if you are releasing 3.1.0 , the version value you want is 3.2.0. If you are releasing `THIS` version 3.2.0, the `NEXT` version should be 3.3.0. Note that even if you know there will be a follow-up patch release, you should still increment the minor version here. For instance if you are finishing 3.1.0 release and you know there will be a 3.1.1 release, you should still set `NEXT` version to `3.2.0`. The 3.1.1 release will be taken care of in the v3.1 branch.
 
     ```
     # Set the version for the PREVIOUS release
@@ -98,33 +109,20 @@ Ideally, we want to do this more regularly than before release since we should b
     st2 key set st2_next_release "3.2.0"
     ```
 
-**TODO [Nick]** Delete step 2, BWC/EWC is gone
-
-2. Release st2web modules and update bwc-ui, see [Releasing st2web/bwc-ui](#releasing-st2webbwc-ui)
-
-**TODO [Nick]** Delete step 3 mistral is gone
-
-3. Create release candidate for mistral
-    ```
-    st2 run st2cd.mistral_release_candidate version={{st2kv.system.st2_this_release}} -a
-    ```
-
-> Before running step 3, note that `master` of some of these repos may be protected. To allow stanley to push directly to master, `Include administrators` must be unchecked in branch protection settings: <br>
->![](https://i.imgur.com/sMrajx6.png)
-> **Don't forget to revert the changes after finishing release**
-
-4. Prepare the release branches for the st2 and bwc (st2 enterprise) repos. Once release branches are created, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable and staging-enterprise.
-
-**TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
+3. Prepare the release branches for the st2 repos. Once release branches are created, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable and staging-enterprise.
 
     ```
     st2 run st2cd.st2_prep_release version={{st2kv.system.st2_this_release}} -a
-    st2 run st2cd.bwc_prep_release version={{st2kv.system.st2_this_release}} -a
     ```
+
+What is this actually doing?
+This step creates `vX.Y` branches, based on your `{{st2kv.system.st2_this_release}}` key, across the various repos. It also updates changelog files and moves all of the things in the `# Development` section into a section for this currently release `vX.Y`. 
+
+From here on forward, if you have fixes that need to be applied to the various repos, you need to do what is called "cherry picking". Basically, if you have a fix to apply, create a PR to merge that fix into `master` as well as another PR to merge that fix into the `vX.Y` branch for the repo. This will include your changes into the release that has been started.
 
 > There is a known race issue between st2 and st2-packages. The workflow `st2cd.st2_prep_release` triggers circleci jobs for both repos which build and upload new st2 packages to packagecloud. One of the circleci jobs will fail. When the dust settles, delete the st2 packages from staging-stable and rerun the failed circleci job.
 
-5. Use the following actions to test the packages for new install and upgrade from the last released version. For any more bug fixes during this step, the best practice is to commit to master and then cherry pick the fix to the release branch. When the fix is merged into the release branch, circleci should kick off builds for the affected repo automatically. Please remember to regression test the packages. Don't forget to provide the correct version (including patch) in the `version` parameter:
+4. Use the following actions to test the packages for new install and upgrade from the last released version. For any more bug fixes during this step, the best practice is to commit to master and then cherry pick the fix to the release branch. When the fix is merged into the release branch, circleci should kick off builds for the affected repo automatically. Please remember to regression test the packages. Don't forget to provide the correct version (including patch) in the `version` parameter:
     ```
     #Community
     st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
@@ -137,23 +135,10 @@ Ideally, we want to do this more regularly than before release since we should b
     st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
-
-    **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
-    #Basic Enterprise (tests only ldap backend installation, st2flow installation, ldap auth, and the same set of tests performed on the community version)
-    st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
-    
-    **TODO [Nick]** Delete bwc/ewc and enterprise references, BWC/EWC is gone
-    #Upgrade Basic Enterprise
-    st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_upgrade_e2e_test enterprise=true enterprise_key="{{st2kv.system.enterprise_key_stg_stable}}" hostname=st2-ent-pkg-upgrade-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
     ```
 
 6. Assign team to manually test web and flow UIs on all supported distros and browsers.
+** TODO [Nick]** resume here
 
 7. Promote final set of packages from staging to production (st2, mistral, and bwc). Login to packagecloud to check for the new packages in stable and enterprise.
 
