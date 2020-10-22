@@ -83,7 +83,7 @@ $ vagrant ssh
 
 **NOTE** The `st2-self-check` CLI may report that all of its actions returned "OK" on the CLI, even though the actions/tests it ran failed. You should double check that everything worked using `st2 execution list` and/or the Web UI.
 
-3. Run [Manual Testing for Web and Flow UI](#manual-testing-for-web-and-flow-ui
+3. Run [Manual Testing for Web and Flow UI](#manual-testing-for-web-and-flow-ui)
 
 4. Run ad-hoc tests manually.
 
