@@ -81,7 +81,7 @@ $ vagrant ssh
 [root@st2vagrant ~]# sudo ST2_AUTH_TOKEN=$(st2 auth st2admin -p 'Ch@ngeMe' -t) /opt/stackstorm/st2/bin/st2-self-check
 ```
 
-**NOTE** The `st2-self-check` CLI may report that all of its actions returned "OK" on the CLI, even though the actions/tests it ran failed. You should double check that everything worked using `st2 execution list` and/or the Web UI.
+    > **NOTE** The `st2-self-check` CLI may report that all of its actions returned "OK" on the CLI, even though the actions/tests it ran failed. You should double check that everything worked using `st2 execution list` and/or the Web UI.
 
 3. Run [Manual Testing for Web and Flow UI](#manual-testing-for-web-and-flow-ui)
 
@@ -108,20 +108,20 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
 1. Re-build the `st2cicd` server to make sure it's based on latest dev staging st2 version.
 build_num should be latest CircleCI build number in `st2-packages` master (staging unstable).
 
-**NOTE** We currently don't rebuild this server because it depends on some enterprise packages that haven't been integrated into Open Source. 
-**TODO** Fix these enterprise dependencies so we can rebuild this server.
+    > **NOTE** We currently don't rebuild this server because it depends on some enterprise packages that haven't been integrated into Open Source. 
+    > **TODO** Fix these enterprise dependencies so we can rebuild this server.
 
     ```
     st2 run st2cicd.build-controller -a
     ```
 
-The workflow will spin up a new `st2cicd` instance, provision & verify it, switch traffic to the new server and destroy the existing server, making sure that running workflows are not lost. Having the `st2cicd` server based on latest packages will help to identify some early bugs. 
+    The workflow will spin up a new `st2cicd` instance, provision & verify it, switch traffic to the new server and destroy the existing server, making sure that running workflows are not lost. Having the `st2cicd` server based on latest packages will help to identify some early bugs. 
 
-Ideally, we want to do this more regularly than before release since we should be catching regression earlier. By the time we catch any regression here at this step in the release, this will completely throw a wrench in the release timeline.
+    Ideally, we want to do this more regularly than before release since we should be catching regression earlier. By the time we catch any regression here at this step in the release, this will completely throw a wrench in the release timeline.
 
 2. Login to the st2cicd server via SSH
 
-As a release manager you will be provided VPN and SSH access to the st2cicd server.
+    As a release manager you will be provided VPN and SSH access to the st2cicd server.
 
 2b. Login to st2
 
@@ -149,12 +149,14 @@ As a release manager you will be provided VPN and SSH access to the st2cicd serv
     st2 run st2cd.st2_prep_release version={{st2kv.system.st2_this_release}} -a
     ```
 
-What is this actually doing?
-This step creates `vX.Y` branches, based on your `{{st2kv.system.st2_this_release}}` key, across the various repos. It also updates changelog files and moves all of the things in the `# Development` section into a section for this currently release `vX.Y`. 
+    **What is this actually doing?**
+    This step creates `vX.Y` branches, based on your `{{st2kv.system.st2_this_release}}` key, across the various repos. It also updates changelog files and moves all of the things in the `# Development` section into a section for this currently release `vX.Y`. 
 
-From here on forward, if you have fixes that need to be applied to the various repos, you need to do what is called "cherry picking". Basically, if you have a fix to apply, create a PR to merge that fix into `master` as well as another PR to merge that fix into the `vX.Y` branch for the repo. This will include your changes into the release that has been started.
 
-> There is a known race issue between st2 and st2-packages. The workflow `st2cd.st2_prep_release` triggers circleci jobs for both repos which build and upload new st2 packages to packagecloud. One of the circleci jobs will fail. When the dust settles, delete the st2 packages from staging-stable and rerun the failed circleci job.
+    From here on forward, if you have fixes that need to be applied to the various repos, you need to do what is called "cherry picking". Basically, if you have a fix to apply, create a PR to merge that fix into `master` as well as another PR to merge that fix into the `vX.Y` branch for the repo. This will include your changes into the release that has been started.
+
+
+    > There is a known race issue between st2 and st2-packages. The workflow `st2cd.st2_prep_release` triggers circleci jobs for both repos which build and upload new st2 packages to packagecloud. One of the circleci jobs will fail. When the dust settles, delete the st2 packages from staging-stable and rerun the failed circleci job.
 
 5. Use the following actions to test the packages for new install and upgrade from the last released version. For any more bug fixes during this step, the best practice is to commit to master and then cherry pick the fix to the release branch. When the fix is merged into the release branch, circleci should kick off builds for the affected repo automatically. Please remember to regression test the packages. Don't forget to provide the correct version (including patch) in the `version` parameter:
 
@@ -174,9 +176,9 @@ From here on forward, if you have fixes that need to be applied to the various r
 
 6. Assign team to manually test web and flow UIs on all supported distros and browsers.
 
-For steps, see:
-* [Testing Process](#testing-process)
-* [Manual Testing for Web and Flow UI](#manual-testing-for-web-and-flow-ui)
+    For steps, see:
+    * [Testing Process](#testing-process)
+    * [Manual Testing for Web and Flow UI](#manual-testing-for-web-and-flow-ui)
 
 7. Promote final set of packages from staging to production (st2, st2web, st2chatops). Visit PackageCloud to check for the new packages in [stable](https://packagecloud.io/StackStorm/stable).
 
@@ -271,7 +273,7 @@ For steps, see:
     * https://app.circleci.com/pipelines/github/StackStorm/st2web
     * https://app.circleci.com/pipelines/github/StackStorm/st2chatops
 
-> Note that even if you know there will be a follow-up patch release, you should still provide a minor release here. For instance if you are finishing the 2.2.0 release and you know there will be a 2.2.1 release, you should still provide `version=2.3.0`. The 2.2.1 release will be taken care of in the v2.2 branch.
+    > Note that even if you know there will be a follow-up patch release, you should still provide a minor release here. For instance if you are finishing the 2.2.0 release and you know there will be a 2.2.1 release, you should still provide `version=2.3.0`. The 2.2.1 release will be taken care of in the v2.2 branch.
 
 14. Promote st2 dev packages from staging-unstable to unstable and staging-enterprise-unstable to enterprise-unstable. Make sure the circleci jobs from step 13 are completed successfully and the packages are in staging-unstable and staging-enterprise-unstable.
     ```
@@ -303,14 +305,14 @@ For steps, see:
 16. Once the process is finished, re-build the `st2cicd` server again to make sure it's based on latest dev staging st2 version.
 build_num should be latest CircleCI build number in `st2-packages` master (staging unstable).
 
-**NOTE** We currently don't rebuild this server because it depends on some enterprise packages that haven't been integrated into Open Source. 
-**TODO** Fix these enterprise dependencies so we can rebuild this server.
+    > **NOTE** We currently don't rebuild this server because it depends on some enterprise packages that haven't been integrated into Open Source. 
+    > **TODO** Fix these enterprise dependencies so we can rebuild this server.
 
     ```
     st2 run st2cicd.build-controller -a
     ```
 
-The workflow will spin up a new `st2cicd` instance, provision & verify it, switch traffic to the new server and destroy the existing server, making sure that running workflows are not lost. Having the `st2cicd` server based on latest packages will help to identify some early bugs.
+    The workflow will spin up a new `st2cicd` instance, provision & verify it, switch traffic to the new server and destroy the existing server, making sure that running workflows are not lost. Having the `st2cicd` server based on latest packages will help to identify some early bugs.
 
 17. Delete the datastore keys so we won't get messed up in the next release.
     ```
