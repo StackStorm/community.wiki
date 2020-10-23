@@ -24,4 +24,5 @@ In order to encourage new StackStorm contributors, we want to ship out stickers 
 * @emptywee [Declined]
 * @mjtice [Shipped]
 * @thozook [Shipped]
-* @RyanCopley [Offered]
+* @RyanCopley [Declined]
+* @mattmiller87 [Offered]
