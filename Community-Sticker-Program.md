@@ -25,4 +25,4 @@ In order to encourage new StackStorm contributors, we want to ship out stickers 
 * @mjtice [Shipped]
 * @thozook [Shipped]
 * @RyanCopley [Declined]
-* @mattmiller87 [Offered]
+* @mattmiller87 [Shipped]
