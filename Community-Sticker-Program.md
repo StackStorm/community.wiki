@@ -28,3 +28,4 @@ In order to encourage new StackStorm contributors, we want to ship out stickers 
 * @mattmiller87 [Shipped]
 * @alagendijk-minddistrict [Shipped]
 * @tchiapuziowong [Shipped]
+* @marceloapps [Offered]
