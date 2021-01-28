@@ -60,28 +60,28 @@ While this does require `master` to be "frozen" for some time, which can be an i
 ### Testing Process
 
 1. Start up vagrant boxes:
-```
-# unstable, specific version (before you start the release)
-BOX=centos/7 RELEASE=unstable VERSION=3.3dev vagrant up
-BOX=centos/8 RELEASE=unstable VERSION=3.3dev vagrant up
-BOX=ubuntu/xenial64 RELEASE=unstable VERSION=3.3dev vagrant up
-BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.3dev vagrant up
-
-# stable, latest version (after you've promoted to stable and are running this from Step #9 in the release process to validate new production packages)
-BOX=centos/7 vagrant up
-BOX=centos/8 vagrant up
-BOX=ubuntu/xenial64 vagrant up
-BOX=ubuntu/bionic64 vagrant up
-```
+   ```
+   # unstable, specific version (before you start the release)
+   BOX=centos/7 RELEASE=unstable VERSION=3.4dev vagrant up
+   BOX=centos/8 RELEASE=unstable VERSION=3.4dev vagrant up
+   BOX=ubuntu/xenial64 RELEASE=unstable VERSION=3.4dev vagrant up
+   BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.4dev vagrant up
+   
+   # stable, latest version (after you've promoted to stable and are running this from Step #9 in the release process to validate new production packages)
+   BOX=centos/7 vagrant up
+   BOX=centos/8 vagrant up
+   BOX=ubuntu/xenial64 vagrant up
+   BOX=ubuntu/bionic64 vagrant up
+   ```
 
 2. For each box, login, sudo to root and run `st2-self-check`, at a minimum:
-```
-$ vagrant ssh
-[vagrant@st2vagrant ~]$ sudo su -
-[root@st2vagrant ~]# sudo ST2_AUTH_TOKEN=$(st2 auth st2admin -p 'Ch@ngeMe' -t) /opt/stackstorm/st2/bin/st2-self-check
-```
-
-    > **NOTE** The `st2-self-check` CLI may report that all of its actions returned "OK" on the CLI, even though the actions/tests it ran failed. You should double check that everything worked using `st2 execution list` and/or the Web UI.
+   ```
+   $ vagrant ssh
+   [vagrant@st2vagrant ~]$ sudo su -
+   [root@st2vagrant ~]# sudo ST2_AUTH_TOKEN=$(st2 auth st2admin -p 'Ch@ngeMe' -t) /opt/stackstorm/st2/bin/st2-self-check
+   ```
+   
+   > **NOTE** The `st2-self-check` CLI may report that all of its actions returned "OK" on the CLI, even though the actions/tests it ran failed. You should double check that everything worked using `st2 execution list` and/or the Web UI.
 
 3. Run [Manual Testing for Web and Flow UI](#manual-testing-for-web-and-flow-ui)
 
