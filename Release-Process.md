@@ -3,6 +3,7 @@
 * [Overview](#Overview)
 * [Preparation](#Preparation)
   - [Testing Before Starting Release](#Testing-Before-Starting-Release)
+    + [Testing Process](#Testing-Process)
   - [Suggested "Order of Operations"](#Suggested-Order-of-Operations)
   - [Work off fresh st2ci and st2cd repos](#Work-off-fresh-st2ci-and-st2cd-repos)
 * [Process for Major Release](#Process-for-Major-Release)
