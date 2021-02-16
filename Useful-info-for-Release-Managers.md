@@ -23,8 +23,6 @@ Here is a brief description of each repo:
 - **StackStorm/staging-stable** - current “release candidate”, aka the latest commit on a release branch (should only change while a release is actively taking place)
 - **StackStorm/staging-unstable** - the current state of `master`
 
-> These are repeated for "enterprise" repositories
-
 ## User-Acceptance Testing Before Starting Release
 
 Previously most releases cut a release branch and promoted packages to `staging-stable` - then, manual user acceptance testing was done on these packages. Nowadays testing occurring before even starting the release process - it was done using packages in `unstable` - or in other words, the latest `master`, before cutting a release branch.
@@ -43,13 +41,6 @@ st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el7 distro=RHEL
 st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el8 distro=RHEL8 release=unstable
 st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u16 distro=UBUNTU16 release=unstable
 st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u18 distro=UBUNTU18 release=unstable
-```
-Enterprise packages
-```
-st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-el7 distro=RHEL7 release=unstable
-st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-el8 distro=RHEL8 release=unstable
-st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-u16 distro=UBUNTU16 release=unstable
-st2 run st2ci.st2_pkg_test_and_promote_enterprise hostname=st2-ent-pkg-unstable-u18 distro=UBUNTU18 release=unstable
 ```
 
 ## Debugging E2E Testing Temporary AWS Instances
