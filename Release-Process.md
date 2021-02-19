@@ -375,29 +375,38 @@ The reason for that is https://github.com/StackStorm/bwc-enterprise-packages rep
     st2 key delete st2_this_release_st2_branch
     ```
 
+# Manual Testing For StackStorm Services
+
+1. Install community packages to a VM
+2. Ensure the st2 services are still running with `st2ctl status`
+3. Reboot the VM
+4. Ensure st2 services are still running with `st2ctl status`
+5. Run self-verification per https://docs.stackstorm.com/troubleshooting/self_verification.html
+
 # Manual Testing for Web and Flow UI
 
-1. Install community or enterprise packages to a VM
-2. Reboot the VM and make sure st2 services are still running
-3. Run self-verification per https://docs.stackstorm.com/troubleshooting/self_verification.html
-4. Login to st2 via the web UI
-5. Logout and sign back in
-6. Navigate to History, Actions, Rules, Docs, Contact Us
-7. Go to Actions and test search filter
-8. Go to Actions, run an execution of core.local, and view output
-9. Go to History, make sure the execution is there, and view output
-10. Go to History and rerun the last execution w/ different parameters and view output
-11. Go to Rules and test search filter
-12. Go to Rules and create a new rule using core.st2.key_value_pair.create to trigger core.local, create a new key, and go to History to make sure the action is executed
-13. Symlink the examples pack at /usr/share/doc/st2/examples to /opt/stackstorm/packs and do a st2ctl reload
-14. Go to Actions, navigate to the examples pack, click on any mistral workflow(s) and edit. Make sure it routes to the Flow UI and the workflow is displayed.
-15. Click on the settings icon and look at the metadata for the workflow.
-16. Download the workflow definition.
-17. Execute the workflow.
-18. Go to Actions, create and run a new workflow.
-19. Go to Actions, navigate to the bwc-ipfabric pack, click on configure_fabric and edit. Make sure it routes to the Flow UI and the workflow is displayed.
+The "Flow UI" is the Workflow Designer UI that was recently integrated into the "Web UI"/Workflow Composer UI.
 
-*Test the above on both Chrome and Safari.*
+Please run the following steps in Firefox, in Chrome, and in Safari (if you're on a Mac).
+
+1. Login to st2 via the web UI
+2. Logout and sign back in
+3. Navigate to all of the tabs: History, Actions, Rules, Docs, Contact Us
+4. Go to Actions and test search filter
+5. Go to Actions, run an execution of core.local, and view output
+6. Go to History, make sure the execution is there, and view output
+7. Go to History and rerun the last execution w/ different parameters and view output
+8. Go to Rules and test search filter
+9. Go to Rules and create a new rule using core.st2.key_value_pair.create to trigger core.local, create a new key, and go to History to make sure the action is executed
+10. Symlink the examples pack at `/usr/share/doc/st2/examples` into `/opt/stackstorm/packs` and do a `st2ctl reload`
+11. Go to Actions, navigate to the examples pack, click on any Orquesta workflow(s) and click the edit button at the top of the right pane - make sure it opens to the Flow UI and the workflow is displayed
+12. Click on the settings icon and look at the metadata for the workflow
+13. Download the workflow definition
+14. Execute the workflow
+15. Go to Actions, and click the blue plus button to create a new workflow
+16. Create a new workflow, as simple or complex as you want it to be
+17. Save the new workflow in the `default` pack.
+16. Execute the new workflow from the flow UI
 
 # Releasing st2web/bwc-ui
 With 2.8 there was a major shift in how bwc-ui and st2web are packaged and delivered. The system now uses [lerna](https://github.com/lerna/lerna) to manage the interfaces components and applications. There isn't any automation at the moment for releasing these modules in the st2ci/cd workflows. So for now the release manager needs to release these manually. This is only required if there have been changes in st2web during the previous release.
