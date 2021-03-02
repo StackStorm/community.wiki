@@ -143,7 +143,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     st2 key set st2_next_release "3.2.0"
     ```
 
-4. Prepare the release branches for the st2 repos. Once release branches are created, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable and staging-enterprise.
+4. Prepare the release branches for the st2 repos. Once release branches are created, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
 
     ```
     st2 run st2cd.st2_prep_release version={{st2kv.system.st2_this_release}} -a
@@ -262,7 +262,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
         # Changed
         ```
 
-13. Update the next development version on master branches. Once master branches are updated with the new dev version, circleci jobs will be kicked off automatically to build the new packages for the development version. Login to circleci and wait for appropriate builds to complete. There should be a build on the master branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-unstable and staging-enterprise-unstable. When running the following command, please make sure version is the next ${major}.${minor} version you want on master. For example, if you are releasing 2.0.0 , the version value you want is 2.1.0. If you are releasing 2.1.0, version should be 2.2.0.
+13. Update the next development version on master branches. Once master branches are updated with the new dev version, circleci jobs will be kicked off automatically to build the new packages for the development version. Login to circleci and wait for appropriate builds to complete. There should be a build on the master branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-unstable. When running the following command, please make sure version is the next ${major}.${minor} version you want on master. For example, if you are releasing 2.0.0 , the version value you want is 2.1.0. If you are releasing 2.1.0, version should be 2.2.0.
     ```
     st2 run st2cd.st2_prep_dev version={{st2kv.system.st2_next_release}} -a
     ```
@@ -275,7 +275,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
     > Note that even if you know there will be a follow-up patch release, you should still provide a minor release here. For instance if you are finishing the 2.2.0 release and you know there will be a 2.2.1 release, you should still provide `version=2.3.0`. The 2.2.1 release will be taken care of in the v2.2 branch.
 
-14. Promote st2 dev packages from staging-unstable to unstable and staging-enterprise-unstable to enterprise-unstable. Make sure the circleci jobs from step 13 are completed successfully and the packages are in staging-unstable and staging-enterprise-unstable.
+14. Promote st2 dev packages from staging-unstable to unstable. Make sure the circleci jobs from step 13 are completed successfully and the packages are in staging-unstable.
     ```
     # Community
     st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u18 distro=UBUNTU18 release=unstable -a
@@ -297,7 +297,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     * ubuntu/xenial (16.04)
     * ubuntu/bionic (18.04)
 
-15. Prep development version on master branch of st2-dockerfiles. The docker builds will be looking for st2 packages in unstable and enterprise-unstable. This is the reason why we promote the unstable packages in the previous step.
+15. Prep development version on master branch of st2-dockerfiles. The docker builds will be looking for st2 packages in unstable. This is the reason why we promote the unstable packages in the previous step.
     ```
     st2 run st2cd.docker_prep_dev version={{st2kv.system.st2_next_release}} -a
     ```
@@ -329,11 +329,11 @@ NOTE 1: It's also important that you create a corresponding ``StackStorm/st2-pac
 
 This is important since it will ensure StackStorm/st2 PR tests run against the correct StackStorm/st2-packages branch (this is especially important if st2-packages branches contain braking / incompatible changes between releases. In such scenario, st2 PR tests will fail if a corresponding st2-packages branch doesn't exist).
 
-NOTE 2: If you are creating a patch release for two or more major release series at the same time (e.g. v2.9.x and v2.10.x) you need to complete the first 5 steps of the patch release process for older version first (e.g. v2.9.3) before moving to the newer one (e.g. v2.10.3).
+NOTE 2: [This might not be up-to-date information anymore - 2021-03-02] If you are creating a patch release for two or more major release series at the same time (e.g. v2.9.x and v2.10.x) you need to complete the first 5 steps of the patch release process for older version first (e.g. v2.9.3) before moving to the newer one (e.g. v2.10.3).
 
 The reason for that is https://github.com/StackStorm/bwc-enterprise-packages repository where we don't have a branch per major version (other repositories are not affected and order is not important, but to be on the safe side it's better to complete steps in that order).
 
-2. When ready for patch release, the release manager will create PRs for the affected repos if they're not already done, wait for review to complete, and merge the PRs into the release branch (i.e. v2.0). Please make sure circleci jobs for these affected repos succeeded and new packages are staged at `staging-stable` and/or `staging-enterprise` in packagecloud. `st2` and `st2mistral` are exception since they're built by `st2-packages` and step 4 below will update the version number in `st2-packages` that triggers their built.
+2. When ready for patch release, the release manager will create PRs for the affected repos if they're not already done, wait for review to complete, and merge the PRs into the release branch (i.e. v2.0). Please make sure circleci jobs for these affected repos succeeded and new packages are staged at `staging-stable` in Packagecloud. `st2` is an exception since it's built by `st2-packages` and step 4 below will update the version number in `st2-packages` that triggers that build.
 
 3. Set the release version in the datastore so we can just copy and paste the commands below. Change the versions in the examples below accordingly.
 
@@ -355,7 +355,7 @@ The reason for that is https://github.com/StackStorm/bwc-enterprise-packages rep
     st2 run st2cd.mistral_release_candidate version={{st2kv.system.st2_this_release}} mis_repo_branch={{st2kv.system.st2_this_release_mistral_branch}} st2_repo_branch={{st2kv.system.st2_this_release_st2_branch}} -a
     ```
 
-5. Update the version (i.e. 3.1.1) in the release branches (i.e. v3.1) for any unaffected st2 and bwc (st2 enterprise and bwc ip fabric solution) repos in this patch release. If there are changes for the patch release for a given repo and the version is already updated in that repo, the automation here will skip it. Once versions are updated, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable and staging-enterprise.
+5. Update the version (i.e. 3.1.1) in the release branches (i.e. v3.1) for any unaffected st2 repos in this patch release. If there are changes for the patch release for a given repo and the version is already updated in that repo, the automation here will skip it. Once versions are updated, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
     ```
     st2 run st2cd.st2_prep_patch version={{st2kv.system.st2_this_release}} -a
     st2 run st2cd.bwc_prep_patch version={{st2kv.system.st2_this_release}} -a
