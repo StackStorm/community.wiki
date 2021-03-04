@@ -9,10 +9,9 @@
 * [Process for Major Release](#Process-for-Major-Release)
 * [Process for Patch Release](#Process-for-Patch-Release)
 * [Manual Testing for Web and Flow UI](#Manual-Testing-for-Web-and-Flow-UI)
-* [Releasing st2web/bwc-ui](#Releasing-st2webbwc-ui)
+* [Releasing st2web=](#Releasing-st2web=)
   - [System Requirements](#System-Requirements)
   - [st2web](#st2web)
-  - [bwc-ui](#bwc-ui)
 * [Release known issues](#Release-known-issues)
 
 ---------------------------------------------------------------------------------
@@ -113,7 +112,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     > **TODO** Fix these enterprise dependencies so we can rebuild this server.
 
     ```
-    st2 run st2cicd.build-controller -a
+    st2 run st2cicd.build-controller --async
     ```
 
     The workflow will spin up a new `st2cicd` instance, provision & verify it, switch traffic to the new server and destroy the existing server, making sure that running workflows are not lost. Having the `st2cicd` server based on latest packages will help to identify some early bugs. 
@@ -146,7 +145,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 4. Prepare the release branches for the st2 repos. Once release branches are created, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
 
     ```
-    st2 run st2cd.st2_prep_release version={{st2kv.system.st2_this_release}} -a
+    st2 run --async st2cd.st2_prep_release version={{st2kv.system.st2_this_release}}
     ```
 
     **What is this actually doing?**
@@ -162,16 +161,16 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
     ```
     #Community
-    st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true -a
+    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
+    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
+    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
+    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
 
     #Upgrade Community
-    st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
-    st2 run st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true -a
+    st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
+    st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
+    st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
+    st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
     ```
 
 6. Assign team to manually test web and flow UIs on all supported distros and browsers.
@@ -202,10 +201,10 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
     ```
     # Community
-    st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u18 distro=UBUNTU18 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
-    st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u16 distro=UBUNTU16 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
-    st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el8 distro=RHEL8 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
-    st2 run st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el7 distro=RHEL7 pkg_env=production release=stable version={{st2kv.system.st2_this_release}} -a
+    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u18 distro=UBUNTU18 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
+    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u16 distro=UBUNTU16 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
+    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el8 distro=RHEL8 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
+    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el7 distro=RHEL7 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
     ```
 
     Run through the manual testing for these stable packages:
@@ -213,8 +212,8 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
 9. Tag release, update docs, and additional finalize activities (st2, st2web, st2chatops). Go to docs sites and make sure docs are updated. Go to pypi to make sure the clients are updated.
     ```
-    st2 run st2cd.st2_finalize_release version={{st2kv.system.st2_this_release}} -a
-    st2 run st2cd.docker_finalize_release version={{st2kv.system.st2_this_release}} -a
+    st2 run --async st2cd.st2_finalize_release version={{st2kv.system.st2_this_release}}
+    st2 run --async st2cd.docker_finalize_release version={{st2kv.system.st2_this_release}}
     ```
 
     Check for new versions:
@@ -237,7 +236,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
 10. Create rules to watch release branch to trigger e2e tests appropriately.
     ```
-    st2 run st2cd.st2_prep_release_rules version={{st2kv.system.st2_this_release}} prev_version={{st2kv.system.st2_prev_release}} -a
+    st2 run --async st2cd.st2_prep_release_rules version={{st2kv.system.st2_this_release}} prev_version={{st2kv.system.st2_prev_release}}
     ```
 
 11. Load fresh copies of st2cd and st2ci. Go into each of these pack directories, ensure they're on `master` branch, do a `git pull` on each, and run `st2ctl reload --register-all` to ensure st2 has loaded everything fresh. This will include the rules that the previous step automatically updated.
@@ -264,7 +263,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
 13. Update the next development version on master branches. Once master branches are updated with the new dev version, circleci jobs will be kicked off automatically to build the new packages for the development version. Login to circleci and wait for appropriate builds to complete. There should be a build on the master branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-unstable. When running the following command, please make sure version is the next ${major}.${minor} version you want on master. For example, if you are releasing 2.0.0 , the version value you want is 2.1.0. If you are releasing 2.1.0, version should be 2.2.0.
     ```
-    st2 run st2cd.st2_prep_dev version={{st2kv.system.st2_next_release}} -a
+    st2 run --async st2cd.st2_prep_dev version={{st2kv.system.st2_next_release}}
     ```
 
     Check Circle CI for successful builds on the following repos:
@@ -278,10 +277,10 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 14. Promote st2 dev packages from staging-unstable to unstable. Make sure the circleci jobs from step 13 are completed successfully and the packages are in staging-unstable.
     ```
     # Community
-    st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u18 distro=UBUNTU18 release=unstable -a
-    st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u16 distro=UBUNTU16 release=unstable -a
-    st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el8 distro=RHEL8 release=unstable -a
-    st2 run st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el7 distro=RHEL7 release=unstable -a    
+    st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u18 distro=UBUNTU18 release=unstable
+    st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u16 distro=UBUNTU16 release=unstable
+    st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el8 distro=RHEL8 release=unstable
+    st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el7 distro=RHEL7 release=unstable   
     ```
 
     Check PackageCloud for new packages in [unstable](https://packagecloud.io/StackStorm/unstable) channel
@@ -299,7 +298,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
 15. Prep development version on master branch of st2-dockerfiles. The docker builds will be looking for st2 packages in unstable. This is the reason why we promote the unstable packages in the previous step.
     ```
-    st2 run st2cd.docker_prep_dev version={{st2kv.system.st2_next_release}} -a
+    st2 run --async st2cd.docker_prep_dev version={{st2kv.system.st2_next_release}}
     ```
 
 16. Once the process is finished, re-build the `st2cicd` server again to make sure it's based on latest dev staging st2 version.
@@ -309,7 +308,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     > **TODO** Fix these enterprise dependencies so we can rebuild this server.
 
     ```
-    st2 run st2cicd.build-controller -a
+    st2 run --async st2cicd.build-controller
     ```
 
     The workflow will spin up a new `st2cicd` instance, provision & verify it, switch traffic to the new server and destroy the existing server, making sure that running workflows are not lost. Having the `st2cicd` server based on latest packages will help to identify some early bugs.
@@ -357,8 +356,7 @@ The reason for that is https://github.com/StackStorm/bwc-enterprise-packages rep
 
 5. Update the version (i.e. 3.1.1) in the release branches (i.e. v3.1) for any unaffected st2 repos in this patch release. If there are changes for the patch release for a given repo and the version is already updated in that repo, the automation here will skip it. Once versions are updated, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
     ```
-    st2 run st2cd.st2_prep_patch version={{st2kv.system.st2_this_release}} -a
-    st2 run st2cd.bwc_prep_patch version={{st2kv.system.st2_this_release}} -a
+    st2 run --async st2cd.st2_prep_patch version={{st2kv.system.st2_this_release}}
     ```
 
 6. Run steps 5 - 12 from the main release process above.
@@ -408,8 +406,8 @@ Please run the following steps in Firefox, in Chrome, and in Safari (if you're o
 17. Save the new workflow in the `default` pack.
 16. Execute the new workflow from the flow UI
 
-# Releasing st2web/bwc-ui
-With 2.8 there was a major shift in how bwc-ui and st2web are packaged and delivered. The system now uses [lerna](https://github.com/lerna/lerna) to manage the interfaces components and applications. There isn't any automation at the moment for releasing these modules in the st2ci/cd workflows. So for now the release manager needs to release these manually. This is only required if there have been changes in st2web during the previous release.
+# Releasing st2web
+As of ST2 2.8 was packaged and delivered. The system uses [lerna](https://github.com/lerna/lerna) to manage the interfaces components and applications. There isn't any automation at the moment for releasing these modules in the st2ci/cd workflows. So for now the release manager needs to release these manually. This is only required if there have been changes in st2web during the previous release.
 
 ### System Requirements
 * Install node/npm of the correct version (see st2web README)
@@ -424,12 +422,6 @@ With 2.8 there was a major shift in how bwc-ui and st2web are packaged and deliv
 3. Login to npm locally (credential at lastpass): `npm login`
 4. Publish modules: `lerna publish from-package`
 5. Go to https://www.npmjs.com, search for StackStorm, and ensure new packages are uploaded.
-
-### bwc-ui
-Product is now named EWC even though repo is still named `bwc-ui`.
-1. Ensure package versions in package.json are the correct (just published) versions.
-2. Run `lerna bootstrap` to update the `yarn.lock` file.
-3. Commit these changes in PR for merge.
 
 # Release known issues
 * When releasing st2client there is likely an issue with test packages that will cause the workflow to fail
