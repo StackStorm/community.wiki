@@ -182,7 +182,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 7. Promote final set of packages from staging to production (st2, st2web, st2chatops). Visit PackageCloud to check for the new packages in [stable](https://packagecloud.io/StackStorm/stable).
 
     ```
-    st2 run st2cd.st2_release_packages version={{st2kv.system.st2_this_release}} -a
+    st2 run --async st2cd.st2_release_packages version={{st2kv.system.st2_this_release}}
     ```
  
     Validate that the following packages exist:
