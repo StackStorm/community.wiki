@@ -9,7 +9,7 @@
 * [Process for Major Release](#Process-for-Major-Release)
 * [Process for Patch Release](#Process-for-Patch-Release)
 * [Manual Testing for Web and Flow UI](#Manual-Testing-for-Web-and-Flow-UI)
-* [Releasing st2web=](#Releasing-st2web=)
+* [Releasing st2web](#Releasing-st2web)
   - [System Requirements](#System-Requirements)
   - [st2web](#st2web)
 * [Release known issues](#Release-known-issues)
