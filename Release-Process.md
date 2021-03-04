@@ -16,7 +16,7 @@
 
 ---------------------------------------------------------------------------------
 
-# Overview
+# Overview #
 
 ## Before you start
 Please get familiar with the [Useful Info for Release Managers](https://github.com/StackStorm/discussions/wiki/Useful-info-for-Release-Managers) and [Release Management Rotation](https://github.com/StackStorm/discussions/wiki/Release-Management-Rotation).
@@ -45,9 +45,9 @@ Once all of the release workflow churn is complete, and all release testing is d
 
 The StackStorm release and promotion workflows do a lot of the heavy lifting for release managers.
 
-# Preparation
+# Preparation #
 
-## Testing Before Starting Release
+## Testing Before Starting Release ##
 
 Note that the below walkthrough calls out explicit testing at step 5. However, before starting the release process, it is highly encouraged that critical testing is performed on [StackStorm/unstable](https://packagecloud.io/stackstorm/unstable) packages first - that is, the latest changes to `master` branch that pass end-to-end testing.
 
@@ -57,7 +57,7 @@ While this does require `master` to be "frozen" for some time, which can be an i
 
 > Note also that packages are promoted to StackStorm/unstable on a schedule (20:00 server time, every day) so be sure to manually promote packages before each round of testing, and after each fix.
 
-### Testing Process
+### Testing Process ###
 
 1. Start up vagrant boxes:
    ```
@@ -87,7 +87,7 @@ While this does require `master` to be "frozen" for some time, which can be an i
 
 4. Run ad-hoc tests manually.
 
-## Suggested "Order of Operations"
+## Suggested "Order of Operations" ##
 
 Based on the suggestions in the last section, here is the recommended order in which you perform release tasks:
 
@@ -95,11 +95,11 @@ Based on the suggestions in the last section, here is the recommended order in w
 2. Assign and perform user acceptance testing of the current `unstable` packages
 3. Start the release process below once you're confident that the current `master` could easily be a release candidate
 
-## Work off fresh `st2ci` and `st2cd` repos
+## Work off fresh `st2ci` and `st2cd` repos ##
 
 Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the build node, and run `st2ctl reload --register-all` before starting any of this. It's important that each of these are working off the latest `master`, and that the running StackStorm instance has loaded all of these artifacts.
 
-# Process for Major Release
+# Process for Major Release #
 
 **NOTE: PLEASE pay attention to each parameter in each command below. It's easy to just copy and paste these commands, but some of them refer to versions only relevant to previous releases. Before running any of these commands, please read each of the parameters and ensure it's accurate for the release you're running.**
 
@@ -107,9 +107,6 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
 
 1. Re-build the `st2cicd` server to make sure it's based on latest dev staging st2 version.
 build_num should be latest CircleCI build number in `st2-packages` master (staging unstable).
-
-    > **NOTE** We currently don't rebuild this server because it depends on some enterprise packages that haven't been integrated into Open Source. 
-    > **TODO** Fix these enterprise dependencies so we can rebuild this server.
 
     ```
     st2 run st2cicd.build-controller --async
@@ -129,17 +126,17 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     st2 whoami
     ```
 
-3. Set the release version in the datastore so we can just copy and paste the commands below. Change the versions in the examples below accordingly. For the `NEXT` version, please make sure version is the next `${major}.${minor}` version you want on master. For example, if you are releasing 3.1.0 , the version value you want is 3.2.0. If you are releasing `THIS` version 3.2.0, the `NEXT` version should be 3.3.0. Note that even if you know there will be a follow-up patch release, you should still increment the minor version here. For instance if you are finishing 3.1.0 release and you know there will be a 3.1.1 release, you should still set `NEXT` version to `3.2.0`. The 3.1.1 release will be taken care of in the v3.1 branch.
+3. Set the release version in the datastore so we can just copy and paste the commands below. Change the versions in the examples below accordingly. For the `NEXT` version, please make sure version is the next `${major}.${minor}` version you want on master. For example, if you are releasing `THIS` version 3.5.0, the `NEXT` version value you want is 3.5.0. If you are releasing `THIS` version 3.6.0, the `NEXT` version should be 3.7.0. Note that even if you know there will be a follow-up patch release, you should still increment the minor version here. For instance if you are finishing 3.5.0 release and you know there will be a 3.5.1 release, you should still set `NEXT` version to `3.6.0`. The 3.5.1 release will be taken care of in the `v3.5` branch that will be automatically created.
 
     ```
     # Set the version for the PREVIOUS release
-    st2 key set st2_prev_release "3.0.0"
+    st2 key set st2_prev_release "3.4.0"
 
     # Set the version for THIS release
-    st2 key set st2_this_release "3.1.0"
+    st2 key set st2_this_release "3.5.0"
 
     # Set the version for the NEXT release.
-    st2 key set st2_next_release "3.2.0"
+    st2 key set st2_next_release "3.6.0"
     ```
 
 4. Prepare the release branches for the st2 repos. Once release branches are created, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
@@ -246,7 +243,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     * st2
       * https://github.com/StackStorm/st2/releases 
       * Create a new release
-      * Use the tag, should already exist, for this release `vX.Y.Z` example `v3.3.0`
+      * Use the tag, should already exist, for this release `vX.Y.Z` example `v3.5.0`
       * Copy the [CHANGELOG](https://github.com/StackStorm/st2/blob/master/CHANGELOG.rst) entries into the release notes body
       * You'll need to change the headers for each section (`Changed`, `Added`, `Removed`, `Fixed`) and convert them from RST to Markdown (remove the line `~~~~~` underneath the title and add a `#` before the title).
 
@@ -261,7 +258,10 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
         # Changed
         ```
 
-13. Update the next development version on master branches. Once master branches are updated with the new dev version, circleci jobs will be kicked off automatically to build the new packages for the development version. Login to circleci and wait for appropriate builds to complete. There should be a build on the master branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-unstable. When running the following command, please make sure version is the next ${major}.${minor} version you want on master. For example, if you are releasing 2.0.0 , the version value you want is 2.1.0. If you are releasing 2.1.0, version should be 2.2.0.
+13. Update the next development version on master branches. Once master branches are updated with the new dev version, circleci jobs will be kicked off automatically to build the new packages for the development version. Login to circleci and wait for appropriate builds to complete. There should be a build on the master branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-unstable. When running the following command, please make sure version is the next ${major}.${minor} version you want on master. For example, if you are releasing 3.5.0, the version value you want is 3.6.0. If you are releasing 3.6.0, version should be 3.7.0.
+
+    > Note
+
     ```
     st2 run --async st2cd.st2_prep_dev version={{st2kv.system.st2_next_release}}
     ```
@@ -272,7 +272,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     * https://app.circleci.com/pipelines/github/StackStorm/st2web
     * https://app.circleci.com/pipelines/github/StackStorm/st2chatops
 
-    > Note that even if you know there will be a follow-up patch release, you should still provide a minor release here. For instance if you are finishing the 2.2.0 release and you know there will be a 2.2.1 release, you should still provide `version=2.3.0`. The 2.2.1 release will be taken care of in the v2.2 branch.
+    > Note that even if you know there will be a follow-up patch release, you should still provide a minor release here. For instance if you are finishing the 3.5.0 release and you know there will be a 3.5.1 release, you should still provide `version=3.6.0`. The 3.5.1 release will be taken care of in the `v3.5` branch.
 
 14. Promote st2 dev packages from staging-unstable to unstable. Make sure the circleci jobs from step 13 are completed successfully and the packages are in staging-unstable.
     ```
@@ -320,7 +320,9 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     st2 key delete st2_next_release
     ```
 
-# Process for Patch Release
+18. Update the version numbers in step 3, step 12, step 13, 
+
+# Process for Patch Release #
 
 1. For repos that requires fixes/changes, create patch branch for the repos and accumulate the fixes. Be sure to cherry pick the changes back to master. Follow the format vMajor.Minor.Patch (i.e. v2.0.1) for the branch naming as convention so release manager knows this is the branch for the patch release. Update the version appropriately for this repo. This is the responsibility of the developers making the changes/fixes.
 
