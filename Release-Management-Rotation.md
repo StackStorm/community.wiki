@@ -18,5 +18,5 @@ The process designed to get all the best from rotation and pairing, setting the 
 ## Release Schedule
 * `v3.2.0` (May '20) - **@armab** Release Manager + **@punkrokk** Assisting
 * `v3.3.0` (Oct '20) - **@nmaludy** Release Manager + **@blag** Assisting
-* `v3.4.0` (Jan '20) - **@blag** Release Manager + **@amanda11** Assisting
-* `v3.5.0` (Apr '20) - **@amanda11** Release Manager + (TBD) Assisting
+* `v3.4.0` (Mar '21) - **@blag** Release Manager + **@amanda11** Assisting
+* `v3.5.0` (Jun '21) - **@amanda11** Release Manager + (TBD) Assisting
