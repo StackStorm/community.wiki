@@ -157,13 +157,13 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 5. Use the following actions to test the packages for new install and upgrade from the last released version. For any more bug fixes during this step, the best practice is to commit to master and then cherry pick the fix to the release branch. When the fix is merged into the release branch, circleci should kick off builds for the affected repo automatically. Please remember to regression test the packages. Don't forget to provide the correct version (including patch) in the `version` parameter:
 
     ```
-    #Community
+    # Clean install
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
 
-    #Upgrade Community
+    # Upgrade from previous version of StackStorm packages
     st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
@@ -344,35 +344,23 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
     # Set the version for THIS release
     st2 key set st2_this_release "3.1.1"
-
-    # Set mistral required input
-    st2 key set st2_this_release_mistral_branch "st2-3.1.0"
-    st2 key set st2_this_release_st2_branch "v3.1"
     ```
 
-4. Create release candidate for mistral. For patch releases we want to make sure to specify the `st2_repo_branch` parameter, pointing to `st2` release branch, so that mistral integration tests can run against the intended version of stackstorm:
-
-    ```
-    st2 run st2cd.mistral_release_candidate version={{st2kv.system.st2_this_release}} mis_repo_branch={{st2kv.system.st2_this_release_mistral_branch}} st2_repo_branch={{st2kv.system.st2_this_release_st2_branch}} -a
-    ```
-
-5. Update the version (i.e. 3.1.1) in the release branches (i.e. v3.1) for any unaffected st2 repos in this patch release. If there are changes for the patch release for a given repo and the version is already updated in that repo, the automation here will skip it. Once versions are updated, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
+4. Update the version (i.e. 3.1.1) in the release branches (i.e. v3.1) for any unaffected st2 repos in this patch release. If there are changes for the patch release for a given repo and the version is already updated in that repo, the automation here will skip it. Once versions are updated, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
     ```
     st2 run --async st2cd.st2_prep_patch version={{st2kv.system.st2_this_release}}
     ```
 
-6. Run steps 5 - 12 from the main release process above.
+5. Run steps 5 - 12 from the main release process above.
 
-7. Manually add release note to the tagged release at the st2 git repo.
+6. Manually add release note to the tagged release at the st2 git repo.
 
-8. Update changelog in st2 master manually. This is hard to automate since changes not included in this patch is also interleaved here.
+7. Update changelog in st2 master manually. This is hard to automate since changes not included in this patch is also interleaved here.
 
-9. Delete the datastore keys so we won't get messed up in the next release.
+8. Delete the datastore keys so we won't get messed up in the next release.
     ```
     st2 key delete st2_prev_release
     st2 key delete st2_this_release
-    st2 key delete st2_this_release_mistral_branch
-    st2 key delete st2_this_release_st2_branch
     ```
 
 # Manual Testing For StackStorm Services
