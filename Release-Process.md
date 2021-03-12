@@ -326,13 +326,13 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
 1. For repos that requires fixes/changes, create patch branch for the repos and accumulate the fixes. Be sure to cherry pick the changes back to master. Follow the format vMajor.Minor.Patch (i.e. v2.0.1) for the branch naming as convention so release manager knows this is the branch for the patch release. Update the version appropriately for this repo. This is the responsibility of the developers making the changes/fixes.
 
-NOTE 1: [This might not be up-to-date information anymore - 2021-03-02] It's also important that you create a corresponding ``StackStorm/st2-packages`` branch which matches the name of the st2 PR branch. For example, if ``StackStorm/st2`` branch name is ``v2.0.1_changes`` you should also create a branch with the same name in ``StackStorm/st2-packages`` repo based on ``v2.0`` branch (``git checkout v2.0 ; git checkout -b v2.0.1_changes ; git push origin v2.0.1_changes``).
+   > NOTE 1: [This might not be up-to-date information anymore - 2021-03-02] It's also important that you create a corresponding ``StackStorm/st2-packages`` branch which matches the name of the st2 PR branch. For example, if ``StackStorm/st2`` branch name is ``v2.0.1_changes`` you should also create a branch with the same name in ``StackStorm/st2-packages`` repo based on ``v2.0`` branch (``git checkout v2.0 ; git checkout -b v2.0.1_changes ; git push origin v2.0.1_changes``).
+   > 
+   > This is important since it will ensure StackStorm/st2 PR tests run against the correct StackStorm/st2-packages branch (this is especially important if st2-packages branches contain braking / incompatible changes between releases. In such scenario, st2 PR tests will fail if a corresponding st2-packages branch doesn't exist).
 
-This is important since it will ensure StackStorm/st2 PR tests run against the correct StackStorm/st2-packages branch (this is especially important if st2-packages branches contain braking / incompatible changes between releases. In such scenario, st2 PR tests will fail if a corresponding st2-packages branch doesn't exist).
-
-NOTE 2: If you are creating a patch release for two or more major release series at the same time (e.g. v2.9.x and v2.10.x) you need to complete the first 5 steps of the patch release process for older version first (e.g. v2.9.3) before moving to the newer one (e.g. v2.10.3).
-
-The reason for that is https://github.com/StackStorm/bwc-enterprise-packages repository where we don't have a branch per major version (other repositories are not affected and order is not important, but to be on the safe side it's better to complete steps in that order).
+   > NOTE 2: If you are creating a patch release for two or more major release series at the same time (e.g. v2.9.x and v2.10.x) you need to complete the first 5 steps of the patch release process for older version first (e.g. v2.9.3) before moving to the newer one (e.g. v2.10.3).
+   > 
+   > The reason for that is https://github.com/StackStorm/bwc-enterprise-packages repository where we don't have a branch per major version (other repositories are not affected and order is not important, but to be on the safe side it's better to complete steps in that order).
 
 2. When ready for patch release, the release manager will create PRs for the affected repos if they're not already done, wait for review to complete, and merge the PRs into the release branch (i.e. v2.0). Please make sure circleci jobs for these affected repos succeeded and new packages are staged at `staging-stable` in Packagecloud. `st2` is an exception since it's built by `st2-packages` and step 4 below will update the version number in `st2-packages` that triggers that build.
 
