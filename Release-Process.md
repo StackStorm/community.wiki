@@ -330,7 +330,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
    > 
    > This is important since it will ensure StackStorm/st2 PR tests run against the correct StackStorm/st2-packages branch (this is especially important if st2-packages branches contain braking / incompatible changes between releases. In such scenario, st2 PR tests will fail if a corresponding st2-packages branch doesn't exist).
 
-   > NOTE 2: [This might not be up-to-date information anymore - 2021-03-02] If you are creating a patch release for two or more major release series at the same time (e.g. v2.9.x and v2.10.x) you need to complete the first 5 steps of the patch release process for older version first (e.g. v2.9.3) before moving to the newer one (e.g. v2.10.3).
+   > NOTE 2: [This might not be up-to-date information anymore - 2021-03-02] If you are creating a patch release for two or more major release series at the same time (e.g. v3.3.x and v3.4.x) you need to complete the first 5 steps of the patch release process for older version first (e.g. v3.3.1) before moving to the newer one (e.g. v3.4.1).
    > 
    > The reason for that is https://github.com/StackStorm/bwc-enterprise-packages repository where we don't have a branch per major version (other repositories are not affected and order is not important, but to be on the safe side it's better to complete steps in that order).
 
@@ -340,13 +340,13 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
     ```
     # Set the version for the PREVIOUS release
-    st2 key set st2_prev_release "3.0.0"
+    st2 key set st2_prev_release "3.4.0"
 
     # Set the version for THIS release
-    st2 key set st2_this_release "3.1.1"
+    st2 key set st2_this_release "3.4.1"
     ```
 
-4. Update the version (i.e. 3.1.1) in the release branches (i.e. v3.1) for any unaffected st2 repos in this patch release. If there are changes for the patch release for a given repo and the version is already updated in that repo, the automation here will skip it. Once versions are updated, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
+4. Update the version (i.e. 3.4.1) in the release branches (i.e. v3.4) for any unaffected st2 repos in this patch release. If there are changes for the patch release for a given repo and the version is already updated in that repo, the automation here will skip it. Once versions are updated, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
     ```
     st2 run --async st2cd.st2_prep_patch version={{st2kv.system.st2_this_release}}
     ```
