@@ -320,7 +320,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     st2 key delete st2_next_release
     ```
 
-18. Update the version numbers in step 3, step 12, step 13, 
+18. Update the version numbers in steps 3, 12, and 13 for the next release manager.
 
 # Process for Patch Release #
 
