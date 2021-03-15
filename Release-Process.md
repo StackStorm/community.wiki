@@ -369,7 +369,13 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 2. Ensure the st2 services are still running with `st2ctl status`
 3. Reboot the VM
 4. Ensure st2 services are still running with `st2ctl status`
-5. Run self-verification per https://docs.stackstorm.com/troubleshooting/self_verification.html
+5. Run the [self-verification script](https://docs.stackstorm.com/troubleshooting/self_verification.html):
+
+   ```
+   $ vagrant ssh
+   [vagrant@st2vagrant ~]$ sudo su -
+   [root@st2vagrant ~]# sudo ST2_AUTH_TOKEN=$(st2 auth st2admin -p 'Ch@ngeMe' -t) /opt/stackstorm/st2/bin/st2-self-check
+   ```
 
 # Manual Testing for Web and Flow UI
 
