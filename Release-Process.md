@@ -245,8 +245,8 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
       * check build: https://app.circleci.com/pipelines/github/StackStorm/st2apidocs
       * check for API docs being pushed and successful https://api.stackstorm.com 
     * Docker
-      * check for new docker containers
-      * https://hub.docker.com/search?q=stackstorm&type=image
+      * check build: https://app.circleci.com/pipelines/github/StackStorm/st2-dockerfiles
+      * check for new docker containers https://hub.docker.com/search?q=stackstorm&type=image
         * note: sort by "newest" because "latest" is doesn't work
     
 
