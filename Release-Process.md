@@ -64,14 +64,14 @@ While this does require `master` to be "frozen" for some time, which can be an i
    # unstable, specific version (before you start the release)
    BOX=centos/7 RELEASE=unstable VERSION=3.4dev vagrant up
    BOX=centos/8 RELEASE=unstable VERSION=3.4dev vagrant up
-   BOX=ubuntu/xenial64 RELEASE=unstable VERSION=3.4dev vagrant up
    BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.4dev vagrant up
+   BOX=ubuntu/focal64 RELEASE=unstable VERSION=3.4dev vagrant up
    
    # stable, latest version (after you've promoted to stable and are running this from Step #9 in the release process to validate new production packages)
    BOX=centos/7 vagrant up
    BOX=centos/8 vagrant up
-   BOX=ubuntu/xenial64 vagrant up
    BOX=ubuntu/bionic64 vagrant up
+   BOX=ubuntu/focal64 vagrant up
    ```
 
 2. For each box, login, sudo to root and run `st2-self-check`, at a minimum:
@@ -139,6 +139,16 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     st2 key set st2_next_release "3.6.0"
     ```
 
+3b. If you want to stop the daily builds from running during the release process, then disable the following rules:
+  * st2cd.st2_pkg_test_stable_rhel7
+  * st2cd.st2_pkg_test_stable_rhel8
+  * st2cd.st2_pkg_test_stable_u18
+  * st2cd.st2_pkg_test_stable_u20
+  * st2ci.st2_pkg_test_and_promote_unstable_el7
+  * st2ci.st2_pkg_test_and_promote_unstable_el8
+  * st2ci.st2_pkg_test_and_promote_unstable_u18
+  * st2ci.st2_pkg_test_and_promote_unstable_u20
+
 4. Prepare the release branches for the st2 repos. Once release branches are created, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
 
     ```
@@ -158,14 +168,14 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
     ```
     # Clean install
-    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
+    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u20 distro=UBUNTU20 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
 
     # Upgrade from previous version of StackStorm packages
     st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
-    st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u16 distro=UBUNTU16 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
+    st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u20 distro=UBUNTU20 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
     ```
@@ -190,8 +200,8 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     Validate that those packages exist for all supported OSes:
     * el/7
     * el/8
-    * ubuntu/xenial (16.04)
     * ubuntu/bionic (18.04)
+    * ubuntu/focal (20.04)
 
 
 8. Test the packages after they are promoted to production including manual testing for web/flow UIs. Again, don't forget to provide the correct version (including patch) in the `version` parameter
@@ -199,7 +209,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     ```
     # Community
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u18 distro=UBUNTU18 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
-    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u16 distro=UBUNTU16 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
+    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u20 distro=UBUNTU20 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el8 distro=RHEL8 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el7 distro=RHEL7 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
     ```
@@ -321,6 +331,8 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     ```
 
 18. Update the version numbers in steps 3, 12, and 13 for the next release manager.
+
+19. Re-enable any rules disabled in step 3b.
 
 # Process for Patch Release #
 
