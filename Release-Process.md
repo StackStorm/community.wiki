@@ -297,7 +297,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     ```
     # Community
     st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u18 distro=UBUNTU18 release=unstable
-    st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u16 distro=UBUNTU16 release=unstable
+    st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u20 distro=UBUNTU29 release=unstable
     st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el8 distro=RHEL8 release=unstable
     st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el7 distro=RHEL7 release=unstable   
     ```
@@ -312,8 +312,8 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     Validate that those packages exist for all supported OSes:
     * el/7
     * el/8
-    * ubuntu/xenial (16.04)
     * ubuntu/bionic (18.04)
+    * ubuntu/focal (20.04)
 
 15. Prep development version on master branch of st2-dockerfiles. The docker builds will be looking for st2 packages in unstable. This is the reason why we promote the unstable packages in the previous step.
     ```
