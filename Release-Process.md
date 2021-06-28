@@ -62,10 +62,10 @@ While this does require `master` to be "frozen" for some time, which can be an i
 1. Start up vagrant boxes:
    ```
    # unstable, specific version (before you start the release)
-   BOX=centos/7 RELEASE=unstable VERSION=3.4dev vagrant up
-   BOX=centos/8 RELEASE=unstable VERSION=3.4dev vagrant up
-   BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.4dev vagrant up
-   BOX=ubuntu/focal64 RELEASE=unstable VERSION=3.4dev vagrant up
+   BOX=centos/7 RELEASE=unstable VERSION=3.6dev vagrant up
+   BOX=centos/8 RELEASE=unstable VERSION=3.6dev vagrant up
+   BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.6dev vagrant up
+   BOX=ubuntu/focal64 RELEASE=unstable VERSION=3.6dev vagrant up
    
    # stable, latest version (after you've promoted to stable and are running this from Step #9 in the release process to validate new production packages)
    BOX=centos/7 RELEASE=stable vagrant up
@@ -130,13 +130,13 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
     ```
     # Set the version for the PREVIOUS release
-    st2 key set st2_prev_release "3.4.0"
+    st2 key set st2_prev_release "3.5.0"
 
     # Set the version for THIS release
-    st2 key set st2_this_release "3.5.0"
+    st2 key set st2_this_release "3.6.0"
 
     # Set the version for the NEXT release.
-    st2 key set st2_next_release "3.6.0"
+    st2 key set st2_next_release "3.7.0"
     ```
 
 3b. If you want to stop the daily builds from running during the release process, then disable the following rules:
@@ -263,7 +263,7 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
     * st2
       * https://github.com/StackStorm/st2/releases 
       * Create a new release
-      * Use the tag, should already exist, for this release `vX.Y.Z` example `v3.5.0`
+      * Use the tag, should already exist, for this release `vX.Y.Z` example `v3.6.0`
       * Copy the [CHANGELOG](https://github.com/StackStorm/st2/blob/master/CHANGELOG.rst) entries into the release notes body
       * You'll need to change the headers for each section (`Changed`, `Added`, `Removed`, `Fixed`) and convert them from RST to Markdown (remove the line `~~~~~` underneath the title and add a `#` before the title).
 
@@ -278,7 +278,7 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
         # Changed
         ```
 
-13. Update the next development version on master branches. Once master branches are updated with the new dev version, circleci jobs will be kicked off automatically to build the new packages for the development version. Login to circleci and wait for appropriate builds to complete. There should be a build on the master branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-unstable. When running the following command, please make sure version is the next ${major}.${minor} version you want on master. For example, if you are releasing 3.5.0, the version value you want is 3.6.0. If you are releasing 3.6.0, version should be 3.7.0.
+13. Update the next development version on master branches. Once master branches are updated with the new dev version, circleci jobs will be kicked off automatically to build the new packages for the development version. Login to circleci and wait for appropriate builds to complete. There should be a build on the master branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-unstable. When running the following command, please make sure version is the next ${major}.${minor} version you want on master. For example, if you are releasing 3.6.0, the version value you want is 3.7.0. If you are releasing 3.7.0, version should be 3..0.
 
     > Note
 
@@ -292,7 +292,7 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
     * https://app.circleci.com/pipelines/github/StackStorm/st2web
     * https://app.circleci.com/pipelines/github/StackStorm/st2chatops
 
-    > Note that even if you know there will be a follow-up patch release, you should still provide a minor release here. For instance if you are finishing the 3.5.0 release and you know there will be a 3.5.1 release, you should still provide `version=3.6.0`. The 3.5.1 release will be taken care of in the `v3.5` branch.
+    > Note that even if you know there will be a follow-up patch release, you should still provide a minor release here. For instance if you are finishing the 3.6.0 release and you know there will be a 3.6.1 release, you should still provide `version=3.7.0`. The 3.6.1 release will be taken care of in the `v3.6` branch.
 
 14. Promote st2 dev packages from staging-unstable to unstable. Make sure the circleci jobs from step 13 are completed successfully and the packages are in staging-unstable.
     ```
@@ -345,7 +345,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
 # Process for Patch Release #
 
-1. For repos that requires fixes/changes, create patch branch for the repos and accumulate the fixes. Be sure to cherry pick the changes back to master. Follow the format `v{major}.{minor}.{patch}` (i.e. `v3.4.1`) for the branch naming as convention so release manager knows this is the branch for the patch release. Update the version appropriately for this repo. This is the responsibility of the developers making the changes/fixes.
+1. For repos that requires fixes/changes, create patch branch for the repos and accumulate the fixes. Be sure to cherry pick the changes back to master. Follow the format `v{major}.{minor}.{patch}` (i.e. `v3.5.1`) for the branch naming as convention so release manager knows this is the branch for the patch release. Update the version appropriately for this repo. This is the responsibility of the developers making the changes/fixes.
 
    > NOTE 1: It's also important that you create a corresponding `StackStorm/st2-packages` branch which matches the name of the st2 PR branch. For example, if `StackStorm/st2` branch name is `v2.0.1_changes` you should also create a branch with the same name in `StackStorm/st2-packages` repo based on `v2.0` branch (`git checkout v2.0 ; git checkout -b v2.0.1_changes ; git push origin v2.0.1_changes`).
    > 
@@ -361,13 +361,13 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
     ```
     # Set the version for the PREVIOUS release
-    st2 key set st2_prev_release "3.4.0"
+    st2 key set st2_prev_release "3.5.0"
 
     # Set the version for THIS release
-    st2 key set st2_this_release "3.4.1"
+    st2 key set st2_this_release "3.5.1"
     ```
 
-4. Update the version (i.e. `3.4.1`) in the release branches (i.e. `v3.4`) for any unaffected st2 repos in this patch release. If there are changes for the patch release for a given repo and the version is already updated in that repo, the automation here will skip it. Once versions are updated, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
+4. Update the version (i.e. `3.5.1`) in the release branches (i.e. `v3.5`) for any unaffected st2 repos in this patch release. If there are changes for the patch release for a given repo and the version is already updated in that repo, the automation here will skip it. Once versions are updated, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
     ```
     st2 run --async st2cd.st2_prep_patch version={{st2kv.system.st2_this_release}}
     ```
