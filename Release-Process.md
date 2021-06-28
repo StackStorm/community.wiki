@@ -149,6 +149,15 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
   * st2ci.st2_pkg_test_and_promote_unstable_u18
   * st2ci.st2_pkg_test_and_promote_unstable_u20
 
+3c. At moment the st2/st2client README can pass all our tests, but will fail on attempting to upload to pypi. See https://github.com/StackStorm/st2/issues/5191. If appropriate lint checks have not been added to release, then it is suggested to verify the st2client README.rst with the following commands:
+
+    ```
+    git clone https://github.com/StackStorm/st2.git
+    cd st2
+    cd st2client
+    python setup.py check -r -s
+    ```
+
 4. Prepare the release branches for the st2 repos. Once release branches are created, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
 
     ```
