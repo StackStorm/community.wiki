@@ -256,6 +256,7 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     ```
 
 11. Load fresh copies of st2cd and st2ci. Go into each of these pack directories, ensure they're on `master` branch, do a `git pull` on each, and run `st2ctl reload --register-all` to ensure st2 has loaded everything fresh. This will include the rules that the previous step automatically updated.
+NB. This will re-enable any rules that were previously manually disabled, so if need to disable any this will need to be done manually. But at this stage the daily builds should be able to be re-enabled (unless due to run before complete remaining steps)
 
 12. Manually create a GitHub release on the st2 git repo.
 
@@ -341,7 +342,6 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
 18. Update the version numbers in steps 3, 12, and 13 for the next release manager.
 
-19. Re-enable any rules disabled in step 3b.
 
 # Process for Patch Release #
 
