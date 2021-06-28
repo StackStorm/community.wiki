@@ -68,10 +68,10 @@ While this does require `master` to be "frozen" for some time, which can be an i
    BOX=ubuntu/focal64 RELEASE=unstable VERSION=3.4dev vagrant up
    
    # stable, latest version (after you've promoted to stable and are running this from Step #9 in the release process to validate new production packages)
-   BOX=centos/7 vagrant up
-   BOX=centos/8 vagrant up
-   BOX=ubuntu/bionic64 vagrant up
-   BOX=ubuntu/focal64 vagrant up
+   BOX=centos/7 RELEASE=stable vagrant up
+   BOX=centos/8 RELEASE=stable vagrant up
+   BOX=ubuntu/bionic64 RELEASE=stable vagrant up
+   BOX=ubuntu/focal64 RELEASE=stable vagrant up
    ```
 
 2. For each box, login, sudo to root and run `st2-self-check`, at a minimum:
