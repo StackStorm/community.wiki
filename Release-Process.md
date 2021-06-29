@@ -286,7 +286,7 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
         # Changed
         ```
 
-13. Update the next development version on master branches. Once master branches are updated with the new dev version, circleci jobs will be kicked off automatically to build the new packages for the development version. Login to circleci and wait for appropriate builds to complete. There should be a build on the master branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-unstable. When running the following command, please make sure version is the next ${major}.${minor} version you want on master. For example, if you are releasing 3.6.0, the version value you want is 3.7.0. If you are releasing 3.7.0, version should be 3..0.
+13. Update the next development version on master branches. Once master branches are updated with the new dev version, circleci jobs will be kicked off automatically to build the new packages for the development version. Login to circleci and wait for appropriate builds to complete. There should be a build on the master branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-unstable. When running the following command, please make sure version is the next ${major}.${minor} version you want on master. For example, if you are releasing 3.6.0, the version value you want is 3.7.0. If you are releasing 3.7.0, version should be 3.8.0.
 
     > Note
 
