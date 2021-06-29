@@ -116,6 +116,8 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
     Ideally, we want to do this more regularly than before release since we should be catching regression earlier. By the time we catch any regression here at this step in the release, this will completely throw a wrench in the release timeline.
 
+**NOTE: Currently skipping this step in recent releases.
+
 2. Login to the st2cicd server via SSH
 
     As a release manager you will be provided VPN and SSH access to the st2cicd server.
@@ -173,6 +175,10 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
 
     > There is a known race issue between st2 and st2-packages. The workflow `st2cd.st2_prep_release` triggers circleci jobs for both repos which build and upload new st2 packages to packagecloud. One of the circleci jobs will fail. When the dust settles, delete the st2 packages from staging-stable and rerun the failed circleci job.
 
+    > We temporarily shutdown AWS instances to save costs, if there are problems connecting to 10.0.1.23 then it may be because the AWS instance has been shutdown, and will need re-starting.
+
+    > Worth checking staging-unstable and unstable packagecloud before running release process, to ensure that no new packages have been created since the pre-release testing.
+
 5. Use the following actions to test the packages for new install and upgrade from the last released version. For any more bug fixes during this step, the best practice is to commit to master and then cherry pick the fix to the release branch. When the fix is merged into the release branch, circleci should kick off builds for the affected repo automatically. Please remember to regression test the packages. Don't forget to provide the correct version (including patch) in the `version` parameter:
 
     ```
@@ -188,6 +194,8 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
     ```
+
+    > If need to re-run these workflows, then it is worth checking if the VMs created by these workflows have been destroyed. Problems can occur for example if the upgrade workflows are re-run when the test VMs from previous run still exist (the destroy_vm subworkflow can be run to destroy any hanging around).
 
 6. Assign team to manually test web and flow UIs on all supported distros and browsers.
 
