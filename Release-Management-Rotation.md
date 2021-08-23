@@ -21,4 +21,4 @@ The process designed to get all the best from rotation and pairing, setting the 
 * `v3.4.0` (Mar '21) - **@blag** Release Manager + **@amanda11** Assisting
 * `v3.5.0` (Jun '21) - **@amanda11** Release Manager + **@winem** Assisting
 * `v3.6.0` (Oct '21) - **@winem** Release Manager + **@guzzijones** Assisting
-* `v3.7.0` () - ?
+* `v3.7.0` () - **@guzzijones** Release Manager + ???
