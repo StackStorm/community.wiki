@@ -128,17 +128,17 @@ build_num should be latest CircleCI build number in `st2-packages` master (stagi
     st2 whoami
     ```
 
-3. Set the release version in the datastore so we can just copy and paste the commands below. Change the versions in the examples below accordingly. For the `NEXT` version, please make sure version is the next `${major}.${minor}` version you want on master. For example, if you are releasing `THIS` version 3.5.0, the `NEXT` version value you want is 3.5.0. If you are releasing `THIS` version 3.6.0, the `NEXT` version should be 3.7.0. Note that even if you know there will be a follow-up patch release, you should still increment the minor version here. For instance if you are finishing 3.5.0 release and you know there will be a 3.5.1 release, you should still set `NEXT` version to `3.6.0`. The 3.5.1 release will be taken care of in the `v3.5` branch that will be automatically created.
+3. Set the release version in the datastore so we can just copy and paste the commands below. Change the versions in the examples below accordingly. For the `NEXT` version, please make sure version is the next `${major}.${minor}` version you want on master. For example, if you are releasing `THIS` version 3.5.0, the `NEXT` version value you want is 3.6.0. If you are releasing `THIS` version 3.6.0, the `NEXT` version should be 3.7.0. Note that even if you know there will be a follow-up patch release, you should still increment the minor version here. For instance if you are finishing 3.5.0 release and you know there will be a 3.5.1 release, you should still set `NEXT` version to `3.6.0`. The 3.5.1 release will be taken care of in the `v3.5` branch that will be automatically created.
 
     ```
     # Set the version for the PREVIOUS release
-    st2 key set st2_prev_release "3.5.0"
+    st2 key set st2_prev_release "3.6.0"
 
     # Set the version for THIS release
-    st2 key set st2_this_release "3.6.0"
+    st2 key set st2_this_release "3.7.0"
 
     # Set the version for the NEXT release.
-    st2 key set st2_next_release "3.7.0"
+    st2 key set st2_next_release "3.8.0"
     ```
 
 3b. If you want to stop the daily builds from running during the release process, then disable the following rules:
@@ -271,7 +271,7 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
     * st2
       * https://github.com/StackStorm/st2/releases 
       * Create a new release
-      * Use the tag, should already exist, for this release `vX.Y.Z` example `v3.6.0`
+      * Use the tag, should already exist, for this release `vX.Y.Z` example `v3.7.0`
       * Copy the [CHANGELOG](https://github.com/StackStorm/st2/blob/master/CHANGELOG.rst) entries into the release notes body
       * You'll need to change the headers for each section (`Changed`, `Added`, `Removed`, `Fixed`) and convert them from RST to Markdown (remove the line `~~~~~` underneath the title and add a `#` before the title).
 
@@ -300,7 +300,7 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
     * https://app.circleci.com/pipelines/github/StackStorm/st2web
     * https://app.circleci.com/pipelines/github/StackStorm/st2chatops
 
-    > Note that even if you know there will be a follow-up patch release, you should still provide a minor release here. For instance if you are finishing the 3.6.0 release and you know there will be a 3.6.1 release, you should still provide `version=3.7.0`. The 3.6.1 release will be taken care of in the `v3.6` branch.
+    > Note that even if you know there will be a follow-up patch release, you should still provide a minor release here. For instance if you are finishing the 3.7.0 release and you know there will be a 3.7.1 release, you should still provide `version=3.8.0`. The 3.7.1 release will be taken care of in the `v3.7` branch.
 
 14. Promote st2 dev packages from staging-unstable to unstable. Make sure the circleci jobs from step 13 are completed successfully and the packages are in staging-unstable.
     ```
