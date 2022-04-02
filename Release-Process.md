@@ -64,19 +64,39 @@ While this does require `master` to be "frozen" for some time, which can be an i
 
 ### Testing Process ###
 
+0. Clone [StackStorm/st2vagrant](https://github.com/StackStorm/st2vagrant) and clean out any old vagrant boxes you don't need:
+   ```
+   git clone https://github.com/StackStorm/st2vagrant
+   cd st2vagrant
+   vagrant status
+   vagrant destroy
+   ```
+   If you're using virtualbox, you may have to clean up any old VMs that vagrant lost track of (due to upgrades, etc).
+   ```
+   VBoxManage list vms
+   VBoxManage unregistervm st2vagrant --delete
+   ```
+
 1. Start up vagrant boxes:
    ```
    # unstable, specific version (before you start the release)
-   BOX=centos/7 RELEASE=unstable VERSION=3.6dev vagrant up
-   BOX=centos/8 RELEASE=unstable VERSION=3.6dev vagrant up
-   BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.6dev vagrant up
-   BOX=ubuntu/focal64 RELEASE=unstable VERSION=3.6dev vagrant up
+   BOX=centos/7 RELEASE=unstable VERSION=3.7dev vagrant up
+   BOX=rockylinux/8 RELEASE=unstable VERSION=3.7dev vagrant up
+   BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.7dev vagrant up
+   BOX=ubuntu/focal64 RELEASE=unstable VERSION=3.7dev vagrant up
    
    # stable, latest version (after you've promoted to stable and are running this from Step #9 in the release process to validate new production packages)
    BOX=centos/7 RELEASE=stable vagrant up
-   BOX=centos/8 RELEASE=stable vagrant up
+   BOX=rockylinux/8 RELEASE=stable vagrant up
    BOX=ubuntu/bionic64 RELEASE=stable vagrant up
    BOX=ubuntu/focal64 RELEASE=stable vagrant up
+   ```
+   If you have vagrant instances you want to keep, you can start these with an alternate hostname:
+   ```
+   VAGRANT_HOSTNAME=st2el7 BOX=centos/7 RELEASE=unstable VERSION=3.7dev vagrant up
+   VAGRANT_HOSTNAME=st2el8 BOX=rockylinux/8 RELEASE=unstable VERSION=3.7dev vagrant up
+   VAGRANT_HOSTNAME=st2bionic BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.7dev vagrant up
+   VAGRANT_HOSTNAME=st2focal BOX=ubuntu/focal64 RELEASE=unstable VERSION=3.7dev vagrant up
    ```
 
 2. For each box, login, sudo to root and run `st2-self-check`, at a minimum:
