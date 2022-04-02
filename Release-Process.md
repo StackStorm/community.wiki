@@ -47,6 +47,11 @@ The StackStorm release and promotion workflows do a lot of the heavy lifting for
 
 # Preparation #
 
+## Accessing to st2cicd environment
+
+Release management requires access to our st2cicd installation which is currently hosted in AWS.
+Talk with a senior maintainer to get VPN and st2 credentials if you don't already have it.
+
 ## Testing Before Starting Release ##
 
 Note that the below walkthrough calls out explicit testing at step 5. However, before starting the release process, it is highly encouraged that critical testing is performed on [StackStorm/unstable](https://packagecloud.io/stackstorm/unstable) packages first - that is, the latest changes to `master` branch that pass end-to-end testing.
