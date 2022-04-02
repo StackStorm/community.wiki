@@ -354,18 +354,6 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
     st2 run --async st2cd.docker_prep_dev version={{st2kv.system.st2_next_release}}
     ```
 
-16. Once the process is finished, re-build the `st2cicd` server again to make sure it's based on latest dev staging st2 version.
-build_num should be latest CircleCI build number in `st2-packages` master (staging unstable).
-
-    > **NOTE** We currently don't rebuild this server because it depends on some enterprise packages that haven't been integrated into Open Source. 
-    > **TODO** Fix these enterprise dependencies so we can rebuild this server.
-
-    ```
-    st2 run --async st2cicd.build-controller
-    ```
-
-    The workflow will spin up a new `st2cicd` instance, provision & verify it, switch traffic to the new server and destroy the existing server, making sure that running workflows are not lost. Having the `st2cicd` server based on latest packages will help to identify some early bugs.
-
 17. Delete the datastore keys so we won't get messed up in the next release.
     ```
     st2 key delete st2_prev_release
