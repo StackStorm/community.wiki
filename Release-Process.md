@@ -39,7 +39,7 @@ Code gets promoted through the following repositories:
 
 Promotion of packages into staging-unstable and then into unstable is handled automatically by our pull request and nightly CI/CD workflows.
 
-The release process carries the packages from unstable into staging-stable, and it is here where all of the testing and churn related to the new release is done. Release candidate testing is performed using the staging-stable repositories, and this is usually where the release workflow bugs are found. These bugfixes and workflow churn is usually related to the addition or removal of supported operating systems and (currently) Mistral support, but has also included Python 2 vs Python 3 issues and Node.js version issues in the past, and likely will in the future.
+The release process carries the packages from unstable into staging-stable, and it is here where all of the testing and churn related to the new release is done. Release candidate testing is performed using the staging-stable repositories, and this is usually where the release workflow bugs are found. These bugfixes and workflow churn is usually related to the addition or removal of supported operating systems and major architectural changes like removing Mistral support. The churn also included Python 2 vs Python 3 issues and Node.js version issues in the past, and likely will in the future.
 
 Once all of the release workflow churn is complete, and all release testing is done and passing, the staging packages are promoted to the stable repository.
 
