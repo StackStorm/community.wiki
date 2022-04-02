@@ -128,20 +128,7 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
 
 **NOTE: PLEASE pay attention to each parameter in each command below. It's easy to just copy and paste these commands, but some of them refer to versions only relevant to previous releases. Before running any of these commands, please read each of the parameters and ensure it's accurate for the release you're running.**
 
-0. STOP. Go back up and manually test along with the other work in the [Preparation](#preparation)
-
-1. Re-build the `st2cicd` server to make sure it's based on latest dev staging st2 version.
-build_num should be latest CircleCI build number in `st2-packages` master (staging unstable).
-
-    ```
-    st2 run st2cicd.build-controller --async
-    ```
-
-    The workflow will spin up a new `st2cicd` instance, provision & verify it, switch traffic to the new server and destroy the existing server, making sure that running workflows are not lost. Having the `st2cicd` server based on latest packages will help to identify some early bugs. 
-
-    Ideally, we want to do this more regularly than before release since we should be catching regression earlier. By the time we catch any regression here at this step in the release, this will completely throw a wrench in the release timeline.
-
-**NOTE: Currently skipping this step in recent releases.
+1. STOP. Go back up and manually test along with the other work in the [Preparation](#preparation)
 
 2. Login to the st2cicd server via SSH
 
