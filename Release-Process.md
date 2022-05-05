@@ -187,7 +187,7 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
 
     > There is a known race issue between st2 and st2-packages. The workflow `st2cd.st2_prep_release` triggers circleci jobs for both repos which build and upload new st2 packages to packagecloud. One of the circleci jobs will fail. When the dust settles, delete the st2 packages from staging-stable and rerun the failed circleci job.
 
-    > We temporarily shutdown AWS instances to save costs, if there are problems connecting to 10.0.1.23 then it may be because the AWS instance has been shutdown, and will need re-starting.
+    > We temporarily shutdown AWS instances to save costs, if there are problems connecting to 10.0.1.23 then it may be because the AWS instance has been shutdown, and will need re-starting. Need to ensure that the AWS instances ubuntu-build-itest001, ubuntu-build002 and ubuntu-build003 EC2 instances are all started at the start of release process, and shutdown at the end.
 
     > Worth checking staging-unstable and unstable packagecloud before running release process, to ensure that no new packages have been created since the pre-release testing.
 
