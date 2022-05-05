@@ -172,6 +172,8 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
     python setup.py check -r -s
     ```
 
+4a. Ensure that the AWS instances `ubuntu-build-itest001`, `ubuntu-build002` and `ubuntu-build003` EC2 instances are all **started**.
+
 4. Prepare the release branches for the st2 repos. Once release branches are created, circleci jobs will be kicked off automatically to build the new packages for the release version. Login to circleci and wait for appropriate builds to complete. There should be a build on the release branch for each affected git repos. Rerun the circleci builds as necessary. Login to packagecloud to check for the new packages in staging-stable.
 
     ```
@@ -340,6 +342,8 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
     ```
     st2 run --async st2cd.docker_prep_dev version={{st2kv.system.st2_next_release}}
     ```
+
+16. Ensure that the AWS instances `ubuntu-build-itest001`, `ubuntu-build002` and `ubuntu-build003` EC2 instances are all **stopped**.
 
 17. Delete the datastore keys so we won't get messed up in the next release.
     ```
