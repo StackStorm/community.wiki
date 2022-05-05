@@ -91,7 +91,7 @@ While this does require `master` to be "frozen" for some time, which can be an i
    BOX=ubuntu/bionic64 REPO_TYPE=staging RELEASE=stable vagrant up
    BOX=ubuntu/focal64 REPO_TYPE=staging RELEASE=stable vagrant up
 
-   # stable, latest version (after you've promoted to stable and are running this from Step #9 in the release process to validate new production packages)
+   # stable, latest version (after you've promoted to stable and are running this from Step #8 in the release process to validate new production packages)
    BOX=centos/7 RELEASE=stable vagrant up
    BOX=rockylinux/8 RELEASE=stable vagrant up
    BOX=ubuntu/bionic64 RELEASE=stable vagrant up
