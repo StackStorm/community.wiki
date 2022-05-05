@@ -199,13 +199,13 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
     # Clean install
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-u20 distro=UBUNTU20 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
-    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
+    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el7 distro=CENTOS7 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable version={{st2kv.system.st2_this_release}} chatops=true
 
     # Upgrade from previous version of StackStorm packages
     st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u18 distro=UBUNTU18 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-u20 distro=UBUNTU20 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
-    st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el7 distro=RHEL7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
+    st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el7 distro=CENTOS7 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
     st2 run --async st2ci.st2_pkg_upgrade_e2e_test hostname=st2-pkg-upgrade-staging-stable-el8 distro=RHEL8 pkg_env=staging release=stable upgrade_from_version={{st2kv.system.st2_prev_release}} upgrade_to_version={{st2kv.system.st2_this_release}} chatops=true
     ```
 
@@ -242,7 +242,7 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u18 distro=UBUNTU18 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-u20 distro=UBUNTU20 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
     st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el8 distro=RHEL8 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
-    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el7 distro=RHEL7 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
+    st2 run --async st2ci.st2_pkg_e2e_test hostname=st2-pkg-stable-el7 distro=CENTOS7 pkg_env=production release=stable version={{st2kv.system.st2_this_release}}
     ```
 
     Run through the manual testing for these stable packages:
@@ -322,7 +322,7 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
     st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u18 distro=UBUNTU18 release=unstable
     st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-u20 distro=UBUNTU20 release=unstable
     st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el8 distro=RHEL8 release=unstable
-    st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el7 distro=RHEL7 release=unstable   
+    st2 run --async st2ci.st2_pkg_test_and_promote hostname=st2-pkg-unstable-el7 distro=CENTOS7 release=unstable   
     ```
 
     Check PackageCloud for new packages in [unstable](https://packagecloud.io/StackStorm/unstable) channel
