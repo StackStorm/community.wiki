@@ -80,10 +80,10 @@ While this does require `master` to be "frozen" for some time, which can be an i
 1. Start up vagrant boxes:
    ```
    # unstable, specific version (before you start the release)
-   BOX=centos/7 RELEASE=unstable VERSION=3.7dev vagrant up
-   BOX=rockylinux/8 RELEASE=unstable VERSION=3.7dev vagrant up
-   BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.7dev vagrant up
-   BOX=ubuntu/focal64 RELEASE=unstable VERSION=3.7dev vagrant up
+   BOX=centos/7 RELEASE=unstable VERSION=3.8dev vagrant up
+   BOX=rockylinux/8 RELEASE=unstable VERSION=3.8dev vagrant up
+   BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.8dev vagrant up
+   BOX=ubuntu/focal64 RELEASE=unstable VERSION=3.8dev vagrant up
    
    # staging-stable, latest version (after you've run e2e tests and are running this from Step #6 in the release process)
    BOX=centos/7 REPO_TYPE=staging RELEASE=stable vagrant up
@@ -99,10 +99,10 @@ While this does require `master` to be "frozen" for some time, which can be an i
    ```
    If you have vagrant instances you want to keep, you can start these with an alternate hostname:
    ```
-   VAGRANT_HOSTNAME=st2el7 BOX=centos/7 RELEASE=unstable VERSION=3.7dev vagrant up
-   VAGRANT_HOSTNAME=st2el8 BOX=rockylinux/8 RELEASE=unstable VERSION=3.7dev vagrant up
-   VAGRANT_HOSTNAME=st2bionic BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.7dev vagrant up
-   VAGRANT_HOSTNAME=st2focal BOX=ubuntu/focal64 RELEASE=unstable VERSION=3.7dev vagrant up
+   VAGRANT_HOSTNAME=st2el7 BOX=centos/7 RELEASE=unstable VERSION=3.8dev vagrant up
+   VAGRANT_HOSTNAME=st2el8 BOX=rockylinux/8 RELEASE=unstable VERSION=3.8dev vagrant up
+   VAGRANT_HOSTNAME=st2bionic BOX=ubuntu/bionic64 RELEASE=unstable VERSION=3.8dev vagrant up
+   VAGRANT_HOSTNAME=st2focal BOX=ubuntu/focal64 RELEASE=unstable VERSION=3.8dev vagrant up
    ```
 
 2. For each box, login, sudo to root and run `st2-self-check`, at a minimum:
@@ -150,13 +150,13 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
 
     ```
     # Set the version for the PREVIOUS release
-    st2 key set st2_prev_release "3.6.0"
+    st2 key set st2_prev_release "3.7.0"
 
     # Set the version for THIS release
-    st2 key set st2_this_release "3.7.0"
+    st2 key set st2_this_release "3.8.0"
 
     # Set the version for the NEXT release.
-    st2 key set st2_next_release "3.8.0"
+    st2 key set st2_next_release "3.9.0"
     ```
 
 3b. If you want to stop the daily builds from running during the release process, then disable the following rules:
@@ -291,7 +291,7 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
     * st2
       * https://github.com/StackStorm/st2/releases 
       * Create a new release
-      * Use the tag, should already exist, for this release `vX.Y.Z` example `v3.7.0`
+      * Use the tag, should already exist, for this release `vX.Y.Z` example `v3.8.0`
       * Copy the [CHANGELOG](https://github.com/StackStorm/st2/blob/master/CHANGELOG.rst) entries into the release notes body
       * You'll need to change the headers for each section (`Changed`, `Added`, `Removed`, `Fixed`) and convert them from RST to Markdown (remove the line `~~~~~` underneath the title and add a `#` before the title).
 
@@ -358,7 +358,7 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
     st2 key delete st2_next_release
     ```
 
-18. Update the version numbers in steps 3, 12, and 13 for the next release manager.
+18. Update the version numbers in steps 3 and 12 for the next release manager.
 
 
 # Process for Patch Release #
