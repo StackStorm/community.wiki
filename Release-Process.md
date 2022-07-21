@@ -52,6 +52,10 @@ The StackStorm release and promotion workflows do a lot of the heavy lifting for
 Release management requires access to our st2cicd installation which is currently hosted in AWS.
 Talk with a senior maintainer to get VPN and st2 credentials if you don't already have it.
 
+The CICD server is not up all the time, and is stopped/started via EventBridge rules StartCICD and StopCICD rules. Currently it starts on Tuesday at 24:00 UTC, and stops on a Friday at 04:00 UTC). During the release process you will want to disable the two rules, and start the CICD server.
+
+In addition, the unstable build and promote jobs only run on Weds and Thursdays, so you may need to run these jobs manually or alter the schedule using the st2ci rules. The jobs that build and move the built packages from staging-unstable to unstable are st2ci.st2ci.st2_pkg_test_and_promote runs, controlled by the st2ci.st2_pkg_test_and_promote_unstable_<distro> rules.
+
 ## Testing Before Starting Release ##
 
 Note that the below walkthrough calls out explicit testing at step 5. However, before starting the release process, it is highly encouraged that critical testing is performed on [StackStorm/unstable](https://packagecloud.io/stackstorm/unstable) packages first - that is, the latest changes to `master` branch that pass end-to-end testing.
