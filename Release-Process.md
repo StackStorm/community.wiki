@@ -12,6 +12,7 @@
 * [Releasing st2web](#Releasing-st2web)
   - [System Requirements](#System-Requirements)
   - [st2web](#st2web)
+  - [st2chatops](#st2chatops)
 * [Release known issues](#Release-known-issues)
 
 ---------------------------------------------------------------------------------
@@ -462,6 +463,20 @@ As of ST2 2.8 was packaged and delivered. The system uses [lerna](https://github
 4. Publish modules: `lerna publish from-package`
 5. Go to https://www.npmjs.com, search for StackStorm, and ensure new packages are uploaded.
 
+### st2chatops
+
+If a new release of hubot-stackstorm is required, the following notes were recorded by @cognifloyd.  The key point is that there is a StackStorm user account `stormstanley` that should be used for publishing hubot-stackstorm.  This account is accessible only to senior maintainers so the release manager will need to coordinate publishing to npm with one of them.
+
+Release steps (the example if the `v0.12.0` release:
+
+1. created release+tag in github ui [v0.12.0](https://github.com/StackStorm/hubot-stackstorm/releases/tag/v0.12.0)
+1. ran npm login on cli and logged in as myself
+1. ran npm publish in my clone of the hubot-stackstorm repo (checked out on master at tag v0.12.0)
+1. verified that it was published: https://www.npmjs.com/package/hubot-stackstorm/v/0.12.0
+
+> I have never made a release on NPM. It would have been simpler to just log in as `storminstanley` on the command line, and then get the OTP from a senior maintainer.  But I didn't know that so, I logged in first on the website. Then, no senior maintainers were available to get me another OTP to login on CLI which is required to publish a release. That's why I created my own account and added myself to `hubot-stackstorm` so I could make the release.
+
 # Release known issues
 * When releasing st2client there is likely an issue with test packages that will cause the workflow to fail
 * If this release is the first to add support for a particular OS (or OS major version), skip running the upgrade end-to-end tests for it
+
