@@ -422,8 +422,9 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
    ```
 
 # Manual Testing for Web and Flow UI
-
 The "Flow UI" is the Workflow Designer UI that was recently integrated into the "Web UI"/Workflow Composer UI.
+
+In this [Exploratory Testing](https://www.guru99.com/exploratory-testing.html) stage the goal is to find any issues, new bugs, regressions, or cosmetic issues that couldn't or weren't discovered by the automated tests yet (unknowns). Be curious and creative, try to break StackStorm. If you found a bug or regression, - add a case to the [st2web headless browser functional tests](https://github.com/StackStorm/st2web/tree/master/tests).
 
 Please run the following steps in Firefox, in Chrome, and in Safari (if you're on a Mac).
 
