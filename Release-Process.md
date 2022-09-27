@@ -463,7 +463,7 @@ As of ST2 2.8 was packaged and delivered. The system uses [lerna](https://github
 4. Publish modules: `lerna publish from-package`
 5. Go to https://www.npmjs.com, search for StackStorm, and ensure new packages are uploaded.
 
-### st2chatops
+# Releasing st2chatops
 
 If a new release of hubot-stackstorm is required, the following notes were recorded by @cognifloyd.  The key point is that there is a StackStorm user account `stormstanley` that should be used for publishing hubot-stackstorm.  This account is accessible only to senior maintainers so the release manager will need to coordinate publishing to npm with one of them.
 
