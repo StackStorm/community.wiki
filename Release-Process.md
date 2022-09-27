@@ -12,7 +12,7 @@
 * [Releasing st2web](#Releasing-st2web)
   - [System Requirements](#System-Requirements)
   - [st2web](#st2web)
-  - [st2chatops](#st2chatops)
+  - [st2chatops](#Releasing-st2chatops)
 * [Release known issues](#Release-known-issues)
 
 ---------------------------------------------------------------------------------
