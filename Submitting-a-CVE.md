@@ -1,9 +1,8 @@
-The StackStorm approach to Security including previous vulnerabilities is described at https://stackstorm.com/security/:
+The StackStorm approach to Security is described at https://stackstorm.com/security/. It includes CVE ID for each security vulnerability, StackStorm versions affected, URL to descriptions, and the reporter's name discovered the vulnerability.
 
+Every vulnerability found in StackStorm should have a respective [CVE](https://en.wikipedia.org/wiki/Common_Vulnerabilities_and_Exposures). 
 
-
-
-Here is the process for requesting a [CVE](https://en.wikipedia.org/wiki/Common_Vulnerabilities_and_Exposures).
+Here is the process for requesting a CVE ID:
 1. First of all, once the vulnerability is reported by someone, - aknowledge the report, verify it's a valid exploitable issue, thank the researcher and provide the next steps via email.
 2. Once sufficient details about the security vulnerability are discovered, **Request a CVE ID** via https://cveform.mitre.org/. This will reserve a unique ID for future use without publishing any details yet.
 3. Fix the issue in the code. Don't disclose or hint any details about the security vulnerability at this point as that will expose StackStorm before releasing a fixed version. 
