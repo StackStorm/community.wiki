@@ -1,0 +1,14 @@
+The StackStorm approach to Security including previous vulnerabilities is described at https://stackstorm.com/security/.
+
+
+
+
+Here is the process for requesting a [CVE](https://en.wikipedia.org/wiki/Common_Vulnerabilities_and_Exposures).
+1. First of all, once the vulnerability is reported by someone, - aknowledge the report, verify it's a valid exploitable issue, thank the researcher and provide the next steps via email.
+2. Once sufficient details about the security vulnerability are discovered, **Request a CVE ID** via https://cveform.mitre.org/. This will reserve a unique ID for future use without publishing any details yet.
+3. Fix the issue in the code. Don't disclose or hint any details about the security vulnerability at this point as that will expose StackStorm before releasing a fixed version. 
+4. **Request an update to existing CVE Entry** at https://cveform.mitre.org/ including more details and descriptions about the exploitation.
+5. Release the new fixed StackStorm version
+    1. Publish a blog describing the exploit, mentioning CVE ID and the researcher's name
+    2. Update https://stackstorm.com/security/ with CVE, blog post URL, researcher's name
+6. **Notify CVE about publication** at https://cveform.mitre.org/ including existing CVE ID and Release Announcement URL describing the security issue.
