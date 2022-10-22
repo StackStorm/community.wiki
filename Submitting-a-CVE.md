@@ -1,4 +1,4 @@
-The StackStorm approach to Security is described at https://stackstorm.com/security/. It includes CVE ID for each security vulnerability, StackStorm versions affected, URL to descriptions, and the reporter's name discovered the vulnerability.
+The StackStorm approach to Security is described at https://stackstorm.com/security/. It includes CVE ID for each security vulnerability, StackStorm versions affected, URL to descriptions, and the reporter's name who discovered the vulnerability.
 
 Every vulnerability found in StackStorm should have a respective [CVE](https://en.wikipedia.org/wiki/Common_Vulnerabilities_and_Exposures) associated. 
 
