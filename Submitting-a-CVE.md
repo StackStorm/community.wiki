@@ -1,4 +1,4 @@
-The StackStorm approach to Security including previous vulnerabilities is described at https://stackstorm.com/security/.
+The StackStorm approach to Security including previous vulnerabilities is described at https://stackstorm.com/security/:
 
 
 
