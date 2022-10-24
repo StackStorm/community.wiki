@@ -4,7 +4,7 @@ Every vulnerability found in StackStorm should have a respective [CVE](https://e
 
 Here is the process for requesting a CVE ID:
 1. First of all, once the vulnerability is reported by someone, - acknowledge the report, verify it's a valid exploitable issue, thank the researcher and provide the next steps via email (always cc security [at] stackstorm.com so the conversation is automatically shared with the other StackStorm TSC members). 
-2. Once sufficient details about the security vulnerability are researched, **Request a CVE ID** via https://cveform.mitre.org/. Use security [at] stackstorm.com as an email. This will *RESERVE* a unique ID for future use without publishing any details yet. Include sufficient information about the vulnerability:
+2. Once sufficient details about the security vulnerability are researched, **Request a CVE ID** via https://cveform.mitre.org/. Use _security [at] stackstorm.com_ as an email. This will *RESERVE* a unique ID for future use without publishing any details yet. Include sufficient information about the vulnerability:
     1. [Guide 1](https://infosecwriteups.com/how-to-register-and-publish-a-cve-for-your-awesome-vulnerability-e68a6a5f748f)
     2. [Guide 2](https://warroom.rsmus.com/beginners-guide-cve-process/)
 3. Fix the issue in the code. Don't disclose or hint at any details about the security vulnerability at this point as that will expose StackStorm before releasing a fixed version. 
