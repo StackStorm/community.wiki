@@ -138,6 +138,9 @@ Make sure you do a fresh "git pull" for the `st2ci` and `st2cd` packs on the bui
 # Process for Major Release #
 
 **NOTE: PLEASE pay attention to each parameter in each command below. It's easy to just copy and paste these commands, but some of them refer to versions only relevant to previous releases. Before running any of these commands, please read each of the parameters and ensure it's accurate for the release you're running.**
+---------------------------------------------------------------------------------
+> **NOTE2: The github repositories `st2`, `st2web`, `st2chatops` and `st2-packages` have their `master` branch protected from updates by requiring approval by at least 2 reviewers.  This protection must be disabled prior to running the release process workflows or they will be unable to update the master branch.**
+---------------------------------------------------------------------------------
 
 1. STOP. Go back up and manually test along with the other work in the [Preparation](#preparation)
 
