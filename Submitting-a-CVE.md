@@ -8,9 +8,9 @@ Here is the process for requesting a CVE ID:
     1. [Guide 1](https://infosecwriteups.com/how-to-register-and-publish-a-cve-for-your-awesome-vulnerability-e68a6a5f748f)
     2. [Guide 2](https://warroom.rsmus.com/beginners-guide-cve-process/)
     3. [Phrasing guidelines](http://cveproject.github.io/docs/content/key-details-phrasing.pdf)
-3. Fix the issue in the code. Don't disclose or hint at any details about the security vulnerability at this point as that will expose StackStorm before releasing a fixed version. 
+3. **Fix the issue** in the code. Don't disclose or hint at any details about the security vulnerability at this point as that will expose StackStorm before releasing a fixed version. 
 4. **Request an update to existing CVE Entry** at https://cveform.mitre.org/ including more details and descriptions about the exploitation.
-5. Release the new fixed StackStorm version
+5. **Release the new fixed StackStorm version**
     1. Publish a blog describing the exploit, mentioning CVE ID and the researcher's name
     2. Update https://stackstorm.com/security/ with CVE, blog post URL, researcher's name
 6. **Notify CVE about publication** at https://cveform.mitre.org/ including existing CVE ID and Release Announcement URL describing the security issue.
