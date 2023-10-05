@@ -22,4 +22,5 @@ The process designed to get all the best from rotation and pairing, setting the 
 * `v3.5.0` (Jun '21) - **@amanda11** Release Manager + **@winem** Assisting
 * `v3.6.0` (Dec '21) - **@winem** Release Manager + **@guzzijones** Assisting
 * `v3.7.0` (Mar '22) - **@cognifloyd** Release Manager + **@nzlosh** Assisting
-* `v3.8.0`
+* `v3.8.0` (Nov '22) - **@nzlozsh** Release Manager + **@rush-skills** Assisting
+* `v3.9.0` (TBD) - TBD
