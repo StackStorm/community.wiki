@@ -377,10 +377,6 @@ NB. This will re-enable any rules that were previously manually disabled, so if 
    > 
    > This is important since it will ensure StackStorm/st2 PR tests run against the correct StackStorm/st2-packages branch (this is especially important if st2-packages branches contain braking / incompatible changes between releases. In such scenario, st2 PR tests will fail if a corresponding st2-packages branch doesn't exist).
 
-   > NOTE 2: [This might not be up-to-date information anymore - 2021-03-02] If you are creating a patch release for two or more major release series at the same time (e.g. `v3.3.x` and `v3.4.x`) you need to complete the first 5 steps of the patch release process for older version first (e.g. `v3.3.1`) before moving to the newer one (e.g. `v3.4.1`).
-   > 
-   > The reason for that is https://github.com/StackStorm/bwc-enterprise-packages repository where we don't have a branch per major version (other repositories are not affected and order is not important, but to be on the safe side it's better to complete steps in that order).
-
 2. When ready for patch release, the release manager will create PRs for the affected repos if they're not already done, wait for review to complete, and merge the PRs into the release branch (i.e. `v2.0`). Please make sure circleci jobs for these affected repos succeeded and new packages are staged at `staging-stable` in Packagecloud. `st2` is an exception since it's built by `st2-packages` and step 4 below will update the version number in `st2-packages` that triggers that build.
 
 3. Set the release version in the datastore so we can just copy and paste the commands below. Change the versions in the examples below accordingly.
