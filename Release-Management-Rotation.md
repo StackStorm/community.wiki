@@ -24,4 +24,4 @@ The process is designed to get all the best from rotation and pairing, setting t
 * `v3.7.0` (Mar 2022) - **@cognifloyd** Release Manager + **@nzlosh** Assisting
 * `v3.8.0` (Nov 2022) - **@nzlozsh** Release Manager + **@rush-skills** Assisting
 * `v3.8.1` (Dec 2023) - **@armab** Release Manager + **@nzlozsh** Assisting
-* `v3.9.0` (Oct 2025) - **@nzlosh** Release Manager + *@skiedude* assisting
+* `v3.9.0` (Oct 2025) - **@nzlosh** Release Manager + **@skiedude** assisting
